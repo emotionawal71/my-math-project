@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>তথ্য ও উপাত্ত - সৃজনশীল ৬ ও সংক্ষিপ্ত প্রশ্ন ৭ এর সমাধান</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background-color: #FFFFFF;
+            color: #000000;
+            font-family: 'Hind Siliguri', 'SolaimanLipi', sans-serif;
+            font-weight: 700;
+            line-height: 1.6;
+            padding: 15px 25px;
+        }
+        .header-title {
+            text-align: center;
+            font-size: 34px;
+            font-weight: 800;
+            color: #002D62;
+            border-bottom: 5px solid #002D62;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .nav-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        .tab-btn {
+            background-color: #FFFFFF;
+            color: #002D62;
+            border: 4px solid #002D62;
+            padding: 10px 18px;
+            font-size: 22px;
+            font-family: 'Hind Siliguri', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: 0.2s;
+        }
+        .tab-btn.active, .tab-btn:hover {
+            background-color: #002D62;
+            color: #FFFFFF;
+        }
+        .question-card {
+            border: 4px solid #000000;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            background-color: #FFFFFF;
+        }
+        .q-heading {
+            font-size: 28px;
+            color: #B30000;
+            margin-bottom: 12px;
+            text-decoration: underline;
+        }
+        .q-text {
+            font-size: 25px;
+            color: #000000;
+            margin-bottom: 10px;
+        }
+        .solution-area {
+            border: 4px solid #006622;
+            border-radius: 10px;
+            padding: 22px;
+            min-height: 360px;
+            background-color: #FFFFFF;
+            margin-bottom: 20px;
+        }
+        .sol-title {
+            font-size: 28px;
+            color: #006622;
+            border-bottom: 3px solid #006622;
+            padding-bottom: 6px;
+            margin-bottom: 16px;
+        }
+        .step-box {
+            display: none;
+            font-size: 24px;
+            color: #000000;
+            margin-bottom: 16px;
+            padding: 12px 16px;
+            border-left: 7px solid #002D62;
+            background-color: #FFFFFF;
+            animation: fadeIn 0.35s ease-in-out;
+        }
+        .step-box.visible {
+            display: block;
+        }
+        .step-box.highlight-ans {
+            border: 4px solid #B30000;
+            border-left: 10px solid #B30000;
+            color: #B30000;
+            font-size: 26px;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        table.math-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 23px;
+        }
+        table.math-table th, table.math-table td {
+            border: 3px solid #000000;
+            padding: 10px 12px;
+            text-align: center;
+            color: #000000;
+        }
+        table.math-table th {
+            background-color: #002D62;
+            color: #FFFFFF;
+            font-size: 24px;
+        }
+        .table-row-anim {
+            display: none;
+        }
+        .table-row-anim.visible {
+            display: table-row;
+        }
+        .controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            padding: 10px 0;
+        }
+        .ctrl-btn {
+            background-color: #006622;
+            color: #FFFFFF;
+            border: 4px solid #000000;
+            padding: 12px 28px;
+            font-size: 24px;
+            font-family: 'Hind Siliguri', sans-serif;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        .ctrl-btn.prev {
+            background-color: #4B0082;
+        }
+        .ctrl-btn.reset {
+            background-color: #B30000;
+        }
+        .ctrl-btn:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+        .step-counter {
+            font-size: 24px;
+            color: #002D62;
+            padding: 8px 16px;
+            border: 3px solid #002D62;
+            border-radius: 8px;
+        }
+        .fraction {
+            display: inline-block;
+            vertical-align: middle;
+            text-align: center;
+            margin: 0 6px;
+        }
+        .fraction > span {
+            display: block;
+            padding: 0 6px;
+        }
+        .fraction span.num {
+            border-bottom: 3px solid #000000;
+        }
+        .svg-container {
+            text-align: center;
+            margin: 15px auto;
+            overflow-x: auto;
+        }
+        .highlight-blue { color: #002D62; }
+        .highlight-red { color: #B30000; }
+        .highlight-green { color: #006622; }
+        .highlight-purple { color: #4B0082; }
+    </style>
+</head>
+<body>
+
+    <div class="header-title">অষ্টম শ্রেণি : গণিত (তথ্য ও উপাত্ত) — প্রশ্ন ও ধাপে ধাপে সমাধান</div>
+
+    <!-- Navigation Tabs -->
+    <div class="nav-tabs" id="navTabs">
+        <button class="tab-btn active" onclick="selectProblem(0)">প্রশ্নপত্র (একনজরে)</button>
+        <button class="tab-btn" onclick="selectProblem(1)">সৃজনশীল ৬ (ক)</button>
+        <button class="tab-btn" onclick="selectProblem(2)">সৃজনশীল ৬ (খ)</button>
+        <button class="tab-btn" onclick="selectProblem(3)">সৃজনশীল ৬ (গ)</button>
+        <button class="tab-btn" onclick="selectProblem(4)">সংক্ষিপ্ত ৭ (ক)</button>
+        <button class="tab-btn" onclick="selectProblem(5)">সংক্ষিপ্ত ৭ (খ)</button>
+        <button class="tab-btn" onclick="selectProblem(6)">সংক্ষিপ্ত ৭ (গ)</button>
+        <button class="tab-btn" onclick="selectProblem(7)">সংক্ষিপ্ত ৭ (ঘ)</button>
+        <button class="tab-btn" onclick="selectProblem(8)">সংক্ষিপ্ত ৭ (ঙ)</button>
+    </div>
+
+    <!-- Dynamic Display Area -->
+    <div id="contentWrapper"></div>
+
+    <!-- Step Controls -->
+    <div class="controls" id="controlBar" style="display: none;">
+        <button class="ctrl-btn prev" id="prevBtn" onclick="changeStep(-1)">❮ পূর্ববর্তী ধাপ</button>
+        <div class="step-counter" id="stepCounter">ধাপ: ০ / ০</div>
+        <button class="ctrl-btn" id="nextBtn" onclick="changeStep(1)">পরবর্তী ধাপ ❯</button>
+        <button class="ctrl-btn reset" onclick="resetSteps()">পুনরায় শুরু ↺</button>
+    </div>
+
+<script>
+    let currentTab = 0;
+    let currentStep = 0;
+    let totalSteps = 0;
+
+    const problems = [
+        // 0: Full Question Paper View
+        {
+            isQuestionPaper: true,
+            html: `
+                <div class="question-card">
+                    <div class="q-heading">সৃজনশীল প্রশ্ন নং ৬ :</div>
+                    <div class="q-text">নিচের একটি সারণি দেওয়া হলো-</div>
+                    <table class="math-table">
+                        <tr>
+                            <th>শ্রেণিব্যাপ্তি</th>
+                            <td>২০-২৯</td>
+                            <td>৩০-৩৯</td>
+                            <td>৪০-৪৯</td>
+                            <td>৫০-৫৯</td>
+                            <td>৬০-৬৯</td>
+                        </tr>
+                        <tr>
+                            <th>গণসংখ্যা</th>
+                            <td>১০</td>
+                            <td>৬</td>
+                            <td>১৮</td>
+                            <td>১২</td>
+                            <td>৮</td>
+                        </tr>
+                    </table>
+                    <div class="q-text">ক. ৭, ৫, ৪, ৯, ৩, ৮ উপাত্তগুলোর মধ্যক নির্ণয় করো।</div>
+                    <div class="q-text">খ. প্রদত্ত সারণি থেকে গড় নির্ণয় করো।</div>
+                    <div class="q-text">গ. উপাত্তগুলোর আয়তলেখ আঁকো।</div>
+                </div>
+
+                <div class="question-card">
+                    <div class="q-heading">সংক্ষিপ্ত-উত্তর প্রশ্ন নং ৭ :</div>
+                    <div class="q-text">ক) ১২০ জন ছাত্রের মধ্যে ২০ জন ছাত্রের জন্য পাই চিত্রে নির্ধারিত কোণ নির্ণয় করো।</div>
+                    <div class="q-text">খ) ১৬, ১৪, ৪, ৩, ৬, ৫, ৯, ১৩, ২, ৮ সংখ্যাগুলোর গড় নির্ণয় করো।</div>
+                    <div class="q-text">গ) ১১, ১৭, ১২, ৩, ৪, ৯, ৬, ১৬ উপাত্তগুলোর মধ্যক নির্ণয় করো।</div>
+                    <div class="q-text">ঘ) ৪, ৩, ৩, ১১, ১২, ১৩, ১১, ১৫, ১৭ উপাত্তগুলোর প্রচুরক নির্ণয় করো।</div>
+                    <div class="q-text">ঙ) কতগুলো উপাত্তের সর্বনিম্ন মান ২৫, সর্বোচ্চ মান ৭৪ এবং শ্রেণিব্যাপ্তি ৫ হলে শ্রেণিসংখ্যা নির্ণয় করো।</div>
+                </div>
+                <div style="text-align:center; font-size:24px; color:#006622; padding:10px; border:3px dashed #006622; border-radius:8px;">
+                    উপরের যেকোনো প্রশ্নের বাটনে ক্লিক করে ধাপে ধাপে অ্যানিমেশনসহ সমাধান দেখুন।
+                </div>
+            `
+        },
+
+        // 1: CQ 6 (ক)
+        {
+            qTitle: "সৃজনশীল প্রশ্ন ৬ (ক)",
+            qBody: "ক. ৭, ৫, ৪, ৯, ৩, ৮ উপাত্তগুলোর মধ্যক নির্ণয় করো।",
+            solTitle: "৬ নং প্রশ্নের (ক) এর সমাধান :",
+            steps: [
+                `<div class="step-box">প্রদত্ত উপাত্তগুলো হলো : ৭, ৫, ৪, ৯, ৩, ৮</div>`,
+                `<div class="step-box">উপাত্তগুলোকে মানের ঊর্ধ্বক্রমে (ছোট থেকে বড়) সাজিয়ে পাই :<br>
+                 <span class="highlight-blue">৩, ৪, ৫, ৭, ৮, ৯</span></div>`,
+                `<div class="step-box">এখানে মোট উপাত্তের সংখ্যা, <span class="highlight-red">n = ৬</span>; যা একটি <strong>জোড় সংখ্যা</strong>।</div>`,
+                `<div class="step-box">আমরা জানি, n জোড় সংখ্যা হলে,<br>
+                 মধ্যক = <div class="fraction"><span class="num"><span class="highlight-purple">(n/২) তম পদ + (n/২ + ১) তম পদ</span></span><span>২</span></div></div>`,
+                `<div class="step-box">এখানে, n/২ = ৬/২ = <strong>৩য় পদ</strong> এবং (n/২ + ১) = (৩ + ১) = <strong>৪র্থ পদ</strong>।<br>
+                 সাজানো উপাত্তে : ৩, ৪, <span class="highlight-red">[৫]</span>, <span class="highlight-red">[৭]</span>, ৮, ৯<br>
+                 অর্থাৎ ৩য় পদ = ৫ এবং ৪র্থ পদ = ৭</div>`,
+                `<div class="step-box">সুতরাং, মধ্যক = <div class="fraction"><span class="num">৩য় পদ + ৪র্থ পদ</span><span>২</span></div> = <div class="fraction"><span class="num">৫ + ৭</span><span>২</span></div> = <div class="fraction"><span class="num">১২</span><span>২</span></div> = <strong>৬</strong></div>`,
+                `<div class="step-box highlight-ans">নির্ণেয় মধ্যক = ৬ (উত্তর)</div>`
+            ]
+        },
+
+        // 2: CQ 6 (খ)
+        {
+            qTitle: "সৃজনশীল প্রশ্ন ৬ (খ)",
+            qBody: `খ. প্রদত্ত সারণি থেকে গড় নির্ণয় করো।
+                    <table class="math-table" style="margin-top:10px;">
+                        <tr><th>শ্রেণিব্যাপ্তি</th><td>২০-২৯</td><td>৩০-৩৯</td><td>৪০-৪৯</td><td>৫০-৫৯</td><td>৬০-৬৯</td></tr>
+                        <tr><th>গণসংখ্যা</th><td>১০</td><td>৬</td><td>১৮</td><td>১২</td><td>৮</td></tr>
+                    </table>`,
+            solTitle: "৬ নং প্রশ্নের (খ) এর সমাধান :",
+            customTable: true,
+            steps: [
+                `<div class="step-box">শ্রেণি মধ্যমান নির্ণয়ের সূত্র : শ্রেণি মধ্যমান (x<sub>i</sub>) = <div class="fraction"><span class="num">শ্রেণির নিম্নসীমা + শ্রেণির উচ্চসীমা</span><span>২</span></div><br>
+                 গড় নির্ণয়ের সারণি নিচে তৈরি করা হলো :
+                 <table class="math-table">
+                    <thead>
+                        <tr>
+                            <th>শ্রেণিব্যাপ্তি</th>
+                            <th>শ্রেণি মধ্যমান (x<sub>i</sub>)</th>
+                            <th>গণসংখ্যা (f<sub>i</sub>)</th>
+                            <th>f<sub>i</sub>x<sub>i</sub></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr id="t6b_r1" class="table-row-anim"><td>২০ - ২৯</td><td>২৪.৫</td><td>১০</td><td>২৪৫.০</td></tr>
+                        <tr id="t6b_r2" class="table-row-anim"><td>৩০ - ৩৯</td><td>৩৪.৫</td><td>৬</td><td>২০৭.০</td></tr>
+                        <tr id="t6b_r3" class="table-row-anim"><td>৪০ - ৪৯</td><td>৪৪.৫</td><td>১৮</td><td>৮০১.০</td></tr>
+                        <tr id="t6b_r4" class="table-row-anim"><td>৫০ - ৫৯</td><td>৫৪.৫</td><td>১২</td><td>৬৫৪.০</td></tr>
+                        <tr id="t6b_r5" class="table-row-anim"><td>৬০ - ৬৯</td><td>৬৪.৫</td><td>৮</td><td>৫১৬.০</td></tr>
+                        <tr id="t6b_r6" class="table-row-anim" style="color:#B30000; font-size:25px;">
+                            <td colspan="2"><strong>মোট</strong></td>
+                            <td><strong>n = ৫৪</strong></td>
+                            <td><strong>∑f<sub>i</sub>x<sub>i</sub> = ২৪২৩.০</strong></td>
+                        </tr>
+                    </tbody>
+                 </table>
+                </div>`,
+                `ROW_TRIGGER:t6b_r1`,
+                `ROW_TRIGGER:t6b_r2`,
+                `ROW_TRIGGER:t6b_r3`,
+                `ROW_TRIGGER:t6b_r4`,
+                `ROW_TRIGGER:t6b_r5`,
+                `ROW_TRIGGER:t6b_r6`,
+                `<div class="step-box">এখানে মোট গণসংখ্যা, n = ৫৪ এবং সমষ্টি, ∑f<sub>i</sub>x<sub>i</sub> = ২৪২৩<br>
+                 আমরা জানি, গাণিতিক গড় = <div class="fraction"><span class="num">∑f<sub>i</sub>x<sub>i</sub></span><span>n</span></div></div>`,
+                `<div class="step-box">সুতরাং, গড় = <div class="fraction"><span class="num">২৪২৩</span><span>৫৪</span></div> = ৪৪.৮৭০৩... ≈ <strong>৪৪.৮৭ (প্রায়)</strong></div>`,
+                `<div class="step-box highlight-ans">নির্ণেয় গড় = ৪৪.৮৭ (প্রায়) (উত্তর)</div>`
+            ]
+        },
+
+        // 3: CQ 6 (গ)
+        {
+            qTitle: "সৃজনশীল প্রশ্ন ৬ (গ)",
+            qBody: `গ. উপাত্তগুলোর আয়তলেখ আঁকো।
+                    <table class="math-table" style="margin-top:10px;">
+                        <tr><th>শ্রেণিব্যাপ্তি</th><td>২০-২৯</td><td>৩০-৩৯</td><td>৪০-৪৯</td><td>৫০-৫৯</td><td>৬০-৬৯</td></tr>
+                        <tr><th>গণসংখ্যা</th><td>১০</td><td>৬</td><td>১৮</td><td>১২</td><td>৮</td></tr>
+                    </table>`,
+            solTitle: "৬ নং প্রশ্নের (গ) এর সমাধান :",
+            steps: [
+                `<div class="step-box">প্রদত্ত সারণির শ্রেণিব্যাপ্তিগুলো বিচ্ছিন্ন। আয়তলেখ অঙ্কনের জন্য শ্রেণিব্যাপ্তিগুলোকে <strong>অবিচ্ছিন্ন</strong> করতে হবে।<br>
+                 (নিম্নসীমা থেকে ০.৫ বিয়োগ এবং উচ্চসীমার সাথে ০.৫ যোগ করে পাই) :</div>`,
+                `<div class="step-box"><strong>আয়তলেখ অঙ্কনের অবিচ্ছিন্ন শ্রেণিব্যাপ্তির সারণি :</strong>
+                 <table class="math-table">
+                    <tr>
+                        <th>শ্রেণিব্যাপ্তি</th>
+                        <th>অবিচ্ছিন্ন শ্রেণিব্যাপ্তি</th>
+                        <th>গণসংখ্যা</th>
+                    </tr>
+                    <tr><td>২০ - ২৯</td><td class="highlight-blue">১৯.৫ - ২৯.৫</td><td>১০</td></tr>
+                    <tr><td>৩০ - ৩৯</td><td class="highlight-blue">২৯.৫ - ৩৯.৫</td><td>৬</td></tr>
+                    <tr><td>৪০ - ৪৯</td><td class="highlight-blue">৩৯.৫ - ৪৯.৫</td><td>১৮</td></tr>
+                    <tr><td>৫০ - ৫৯</td><td class="highlight-blue">৪৯.৫ - ৫৯.৫</td><td>১২</td></tr>
+                    <tr><td>৬০ - ৬৯</td><td class="highlight-blue">৫৯.৫ - ৬৯.৫</td><td>৮</td></tr>
+                 </table>
+                </div>`,
+                `<div class="step-box"><strong>আয়তলেখ অঙ্কনের বিবরণ :</strong><br>
+                 ছক কাগজে ভুজ বা X-অক্ষ বরাবর অবিচ্ছিন্ন শ্রেণিব্যাপ্তি (প্রতি ঘর = ২ একক, অর্থাৎ ৫ ঘর = ১০ একক) এবং কোটি বা Y-অক্ষ বরাবর গণসংখ্যা (প্রতি ঘর = ১ একক) ধরে আয়তলেখ অঙ্কন করা হলো। মূলবিন্দু O থেকে ১৯.৫ পর্যন্ত সংখ্যাগুলো বোঝাতে ছেদচিহ্ন (ভাঙা চিহ্ন) ব্যবহার করা হয়েছে।</div>`,
+                `<div class="step-box">
+                    <div class="svg-container">
+                        <svg width="760" height="440" viewBox="0 0 760 440" style="background:#FFFFFF; border:3px solid #000000;">
+                            <!-- Grid lines -->
+                            <g stroke="#CCCCCC" stroke-width="1.5">
+                                <line x1="90" y1="360" x2="700" y2="360"/>
+                                <line x1="90" y1="300" x2="700" y2="300"/>
+                                <line x1="90" y1="240" x2="700" y2="240"/>
+                                <line x1="90" y1="180" x2="700" y2="180"/>
+                                <line x1="90" y1="120" x2="700" y2="120"/>
+                                <line x1="90" y1="60" x2="700" y2="60"/>
+                            </g>
+
+                            <!-- Y Axis -->
+                            <line x1="90" y1="370" x2="90" y2="30" stroke="#000000" stroke-width="4.5"/>
+                            <polygon points="90,20 82,38 98,38" fill="#000000"/>
+                            <text x="85" y="18" font-size="22" font-weight="900" fill="#000000" text-anchor="middle">Y</text>
+
+                            <!-- X Axis with Zigzag (Broken mark) -->
+                            <line x1="90" y1="360" x2="125" y2="360" stroke="#000000" stroke-width="4.5"/>
+                            <polyline points="125,360 133,346 143,374 153,346 160,360" fill="none" stroke="#B30000" stroke-width="4.5"/>
+                            <line x1="160" y1="360" x2="715" y2="360" stroke="#000000" stroke-width="4.5"/>
+                            <polygon points="728,360 710,352 710,368" fill="#000000"/>
+                            <text x="742" y="367" font-size="22" font-weight="900" fill="#000000">X</text>
+
+                            <!-- Origin O -->
+                            <circle cx="90" cy="360" r="6" fill="#000000"/>
+                            <text x="68" y="382" font-size="22" font-weight="900" fill="#000000">O</text>
+
+                            <!-- Y-axis Labels (1 unit = 15px height: 5=75, 10=150, 15=225, 20=300) -->
+                            <!-- Wait: Let scale be 1 freq = 15px -> 360 - (f*15) -->
+                            <!-- Grid lines at y=300(4), 240(8), 180(12), 120(16), 60(20) -> 1 freq = 15px -->
+                            <text x="75" y="307" font-size="20" font-weight="800" fill="#000000" text-anchor="end">৪</text>
+                            <text x="75" y="247" font-size="20" font-weight="800" fill="#000000" text-anchor="end">৮</text>
+                            <text x="75" y="187" font-size="20" font-weight="800" fill="#000000" text-anchor="end">১২</text>
+                            <text x="75" y="127" font-size="20" font-weight="800" fill="#000000" text-anchor="end">১৬</text>
+                            <text x="75" y="67" font-size="20" font-weight="800" fill="#000000" text-anchor="end">২০</text>
+
+                            <!-- Histogram Bars (x starts at 180, width = 95px per class) -->
+                            <!-- Bar 1: 19.5-29.5, f = 10 -> height = 150, y = 210 -->
+                            <rect x="180" y="210" width="95" height="150" fill="#002D62" fill-opacity="0.88" stroke="#000000" stroke-width="4"/>
+                            <text x="227" y="198" font-size="22" font-weight="900" fill="#B30000" text-anchor="middle">১০</text>
+
+                            <!-- Bar 2: 29.5-39.5, f = 6 -> height = 90, y = 270 -->
+                            <rect x="275" y="270" width="95" height="90" fill="#006622" fill-opacity="0.88" stroke="#000000" stroke-width="4"/>
+                            <text x="322" y="258" font-size="22" font-weight="900" fill="#B30000" text-anchor="middle">৬</text>
+
+                            <!-- Bar 3: 39.5-49.5, f = 18 -> height = 270, y = 90 -->
+                            <rect x="370" y="90" width="95" height="270" fill="#4B0082" fill-opacity="0.88" stroke="#000000" stroke-width="4"/>
+                            <text x="417" y="78" font-size="22" font-weight="900" fill="#B30000" text-anchor="middle">১৮</text>
+
+                            <!-- Bar 4: 49.5-59.5, f = 12 -> height = 180, y = 180 -->
+                            <rect x="465" y="180" width="95" height="180" fill="#002D62" fill-opacity="0.88" stroke="#000000" stroke-width="4"/>
+                            <text x="512" y="168" font-size="22" font-weight="900" fill="#B30000" text-anchor="middle">১২</text>
+
+                            <!-- Bar 5: 59.5-69.5, f = 8 -> height = 120, y = 240 -->
+                            <rect x="560" y="240" width="95" height="120" fill="#006622" fill-opacity="0.88" stroke="#000000" stroke-width="4"/>
+                            <text x="607" y="228" font-size="22" font-weight="900" fill="#B30000" text-anchor="middle">৮</text>
+
+                            <!-- X-axis Class Boundary Labels -->
+                            <text x="180" y="390" font-size="20" font-weight="900" fill="#000000" text-anchor="middle">১৯.৫</text>
+                            <text x="275" y="390" font-size="20" font-weight="900" fill="#000000" text-anchor="middle">২৯.৫</text>
+                            <text x="370" y="390" font-size="20" font-weight="900" fill="#000000" text-anchor="middle">৩৯.৫</text>
+                            <text x="465" y="390" font-size="20" font-weight="900" fill="#000000" text-anchor="middle">৪৯.৫</text>
+                            <text x="560" y="390" font-size="20" font-weight="900" fill="#000000" text-anchor="middle">৫৯.৫</text>
+                            <text x="655" y="390" font-size="20" font-weight="900" fill="#000000" text-anchor="middle">৬৯.৫</text>
+
+                            <!-- Axis Titles -->
+                            <text x="425" y="428" font-size="22" font-weight="900" fill="#002D62" text-anchor="middle">অবিচ্ছিন্ন শ্রেণিব্যাপ্তি ⟶</text>
+                            <text x="30" y="210" font-size="22" font-weight="900" fill="#002D62" text-anchor="middle" transform="rotate(-90 30,210)">গণসংখ্যা ⟶</text>
+                        </svg>
+                    </div>
+                </div>`
+            ]
+        },
+
+        // 4: Short Question 7 (ক)
+        {
+            qTitle: "সংক্ষিপ্ত-উত্তর প্রশ্ন ৭ (ক)",
+            qBody: "ক) ১২০ জন ছাত্রের মধ্যে ২০ জন ছাত্রের জন্য পাই চিত্রে নির্ধারিত কোণ নির্ণয় করো।",
+            solTitle: "৭ নং প্রশ্নের (ক) এর সমাধান :",
+            steps: [
+                `<div class="step-box">আমরা জানি, পাই চিত্রের (বৃত্তের) কেন্দ্রের মোট উৎপন্ন কোণ = <strong>৩৬০°</strong></div>`,
+                `<div class="step-box">এখানে মোট ছাত্রসংখ্যা = ১২০ জন।<br>
+                 ১২০ জন ছাত্রের জন্য পাই চিত্রে উৎপন্ন কোণ = ৩৬০°</div>`,
+                `<div class="step-box">∴ ১ জন ছাত্রের জন্য পাই চিত্রে নির্ধারিত কোণ = <div class="fraction"><span class="num">৩৬০°</span><span>১২০</span></div></div>`,
+                `<div class="step-box">∴ ২০ জন ছাত্রের জন্য পাই চিত্রে নির্ধারিত কোণ = <div class="fraction"><span class="num">৩৬০° × ২০</span><span>১২০</span></div> = ৩° × ২০ = <strong>৬০°</strong></div>`,
+                `<div class="step-box">
+                    <div class="svg-container">
+                        <svg width="380" height="290" viewBox="0 0 380 290" style="background:#FFFFFF; border:3px solid #000000;">
+                            <!-- Main Circle (Center: 190, 145, r = 110) -->
+                            <circle cx="190" cy="145" r="110" fill="#FFFFFF" stroke="#002D62" stroke-width="5"/>
+                            <!-- 60 degree sector: from 0 deg (300, 145) to -60 deg (190 + 110*cos(-60)=245, 145 + 110*sin(-60)=49.7) -->
+                            <path d="M 190 145 L 300 145 A 110 110 0 0 0 245 49.7 Z" fill="#B30000" fill-opacity="0.22" stroke="#B30000" stroke-width="4.5"/>
+                            <!-- Angle Arc -->
+                            <path d="M 230 145 A 40 40 0 0 0 210 110.4" fill="none" stroke="#006622" stroke-width="4"/>
+                            <!-- Center dot -->
+                            <circle cx="190" cy="145" r="6" fill="#000000"/>
+                            <!-- Labels -->
+                            <text x="242" y="132" font-size="22" font-weight="900" fill="#B30000">৬০°</text>
+                            <text x="265" y="88" font-size="20" font-weight="900" fill="#B30000">২০ জন</text>
+                            <text x="135" y="195" font-size="20" font-weight="900" fill="#002D62">বাকি ১০০ জন (৩০০°)</text>
+                        </svg>
+                    </div>
+                </div>`,
+                `<div class="step-box highlight-ans">নির্ণেয় কোণ = ৬০° (উত্তর)</div>`
+            ]
+        },
+
+        // 5: Short Question 7 (খ)
+        {
+            qTitle: "সংক্ষিপ্ত-উত্তর প্রশ্ন ৭ (খ)",
+            qBody: "খ) ১৬, ১৪, ৪, ৩, ৬, ৫, ৯, ১৩, ২, ৮ সংখ্যাগুলোর গড় নির্ণয় করো।",
+            solTitle: "৭ নং প্রশ্নের (খ) এর সমাধান :",
+            steps: [
+                `<div class="step-box">প্রদত্ত সংখ্যাগুলো হলো : ১৬, ১৪, ৪, ৩, ৬, ৫, ৯, ১৩, ২, ৮</div>`,
+                `<div class="step-box">সংখ্যাগুলোর সমষ্টি = ১৬ + ১৪ + ৪ + ৩ + ৬ + ৫ + ৯ + ১৩ + ২ + ৮ = <span class="highlight-blue">৮০</span></div>`,
+                `<div class="step-box">এখানে মোট সংখ্যার পরিমাণ = <span class="highlight-red">১০</span> টি</div>`,
+                `<div class="step-box">আমরা জানি, গড় = <div class="fraction"><span class="num">উপাত্তগুলোর সমষ্টি</span><span>উপাত্তগুলোর সংখ্যা</span></div> = <div class="fraction"><span class="num">৮০</span><span>১০</span></div> = <strong>৮</strong></div>`,
+                `<div class="step-box highlight-ans">নির্ণেয় গড় = ৮ (উত্তর)</div>`
+            ]
+        },
+
+        // 6: Short Question 7 (গ)
+        {
+            qTitle: "সংক্ষিপ্ত-উত্তর প্রশ্ন ৭ (গ)",
+            qBody: "গ) ১১, ১৭, ১২, ৩, ৪, ৯, ৬, ১৬ উপাত্তগুলোর মধ্যক নির্ণয় করো।",
+            solTitle: "৭ নং প্রশ্নের (গ) এর সমাধান :",
+            steps: [
+                `<div class="step-box">প্রদত্ত উপাত্তগুলো হলো : ১১, ১৭, ১২, ৩, ৪, ৯, ৬, ১৬</div>`,
+                `<div class="step-box">উপাত্তগুলোকে মানের ঊর্ধ্বক্রমে (ছোট থেকে বড়) সাজিয়ে পাই :<br>
+                 <span class="highlight-blue">৩, ৪, ৬, ৯, ১১, ১২, ১৬, ১৭</span></div>`,
+                `<div class="step-box">এখানে উপাত্তের সংখ্যা, <span class="highlight-red">n = ৮</span>; যা একটি <strong>জোড় সংখ্যা</strong>।</div>`,
+                `<div class="step-box">যেহেতু n = ৮ জোড় সংখ্যা, তাই মধ্যক হবে <strong>(৮/২) = ৪র্থ পদ</strong> এবং <strong>(৮/২ + ১) = ৫ম পদের</strong> গড়।<br>
+                 সাজানো উপাত্তে : ৩, ৪, ৬, <span class="highlight-red">[৯]</span>, <span class="highlight-red">[১১]</span>, ১২, ১৬, ১৭<br>
+                 অর্থাৎ ৪র্থ পদ = ৯ এবং ৫ম পদ = ১১</div>`,
+                `<div class="step-box">∴ মধ্যক = <div class="fraction"><span class="num">৪র্থ পদ + ৫ম পদ</span><span>২</span></div> = <div class="fraction"><span class="num">৯ + ১১</span><span>২</span></div> = <div class="fraction"><span class="num">২০</span><span>২</span></div> = <strong>১০</strong></div>`,
+                `<div class="step-box highlight-ans">নির্ণেয় মধ্যক = ১০ (উত্তর)</div>`
+            ]
+        },
+
+        // 7: Short Question 7 (ঘ)
+        {
+            qTitle: "সংক্ষিপ্ত-উত্তর প্রশ্ন ৭ (ঘ)",
+            qBody: "ঘ) ৪, ৩, ৩, ১১, ১২, ১৩, ১১, ১৫, ১৭ উপাত্তগুলোর প্রচুরক নির্ণয় করো।",
+            solTitle: "৭ নং প্রশ্নের (ঘ) এর সমাধান :",
+            steps: [
+                `<div class="step-box">প্রদত্ত উপাত্তগুলোকে মানের ঊর্ধ্বক্রমে সাজিয়ে পাই :<br>
+                 <span class="highlight-red">৩, ৩</span>, ৪, <span class="highlight-blue">১১, ১১</span>, ১২, ১৩, ১৫, ১৭</div>`,
+                `<div class="step-box">উপাত্তগুলো পর্যবেক্ষণ করে দেখা যায় :<br>
+                 • <strong>৩</strong> আছে সর্বাধিক <strong>২ বার</strong><br>
+                 • <strong>১১</strong> আছে সর্বাধিক <strong>২ বার</strong><br>
+                 • বাকি সংখ্যাগুলো (৪, ১২, ১৩, ১৫, ১৭) মাত্র ১ বার করে আছে।</div>`,
+                `<div class="step-box">যেহেতু ৩ এবং ১১ উভয় সংখ্যাই সর্বাধিক ২ বার করে আছে, তাই প্রচুরক হবে ৩ এবং ১১।</div>`,
+                `<div class="step-box highlight-ans">নির্ণেয় প্রচুরক = ৩ ও ১১ (উত্তর)</div>`
+            ]
+        },
+
+        // 8: Short Question 7 (ঙ)
+        {
+            qTitle: "সংক্ষিপ্ত-উত্তর প্রশ্ন ৭ (ঙ)",
+            qBody: "ঙ) কতগুলো উপাত্তের সর্বনিম্ন মান ২৫, সর্বোচ্চ মান ৭৪ এবং শ্রেণিব্যাপ্তি ৫ হলে শ্রেণিসংখ্যা নির্ণয় করো।",
+            solTitle: "৭ নং প্রশ্নের (ঙ) এর সমাধান :",
+            steps: [
+                `<div class="step-box">দেওয়া আছে,<br>
+                 উপাত্তের সর্বোচ্চ মান = ৭৪<br>
+                 উপাত্তের সর্বনিম্ন মান = ২৫<br>
+                 শ্রেণিব্যাপ্তি = ৫</div>`,
+                `<div class="step-box">আমরা জানি,<br>
+                 <strong>পরিসর = (সর্বোচ্চ মান − সর্বনিম্ন মান) + ১</strong><br>
+                 = (৭৪ − ২৫) + ১<br>
+                 = ৪৯ + ১ = <span class="highlight-blue">৫০</span></div>`,
+                `<div class="step-box">আবার, <strong>শ্রেণিসংখ্যা = <div class="fraction"><span class="num">পরিসর</span><span>শ্রেণিব্যাপ্তি</span></div></strong> = <div class="fraction"><span class="num">৫০</span><span>৫</span></div> = <strong>১০</strong></div>`,
+                `<div class="step-box highlight-ans">নির্ণেয় শ্রেণিসংখ্যা = ১০ (উত্তর)</div>`
+            ]
+        }
+    ];
+
+    function selectProblem(index) {
+        currentTab = index;
+        currentStep = 0;
+
+        // Update active button style
+        const buttons = document.querySelectorAll('.tab-btn');
+        buttons.forEach((btn, idx) => {
+            btn.classList.toggle('active', idx === index);
+        });
+
+        renderProblem();
+    }
+
+    function renderProblem() {
+        const wrapper = document.getElementById('contentWrapper');
+        const controlBar = document.getElementById('controlBar');
+        const prob = problems[currentTab];
+
+        if (prob.isQuestionPaper) {
+            wrapper.innerHTML = prob.html;
+            controlBar.style.display = 'none';
+            return;
+        }
+
+        controlBar.style.display = 'flex';
+        totalSteps = prob.steps.length;
+
+        let solHtml = '';
+        prob.steps.forEach((stepContent, idx) => {
+            if (!stepContent.startsWith('ROW_TRIGGER:')) {
+                solHtml += stepContent.replace('class="step-box', `id="step_${idx}" class="step-box`);
+            }
+        });
+
+        wrapper.innerHTML = `
+            <div class="question-card">
+                <div class="q-heading">${prob.qTitle}</div>
+                <div class="q-text">${prob.qBody}</div>
+            </div>
+            <div class="solution-area">
+                <div class="sol-title">${prob.solTitle}</div>
+                ${solHtml}
+                <div id="promptHint" style="font-size:23px; color:#4B0082; padding:10px 0;">
+                    সমাধানের ধাপগুলো একে একে দেখতে নিচের <strong>[পরবর্তী ধাপ ❯]</strong> বাটনে ক্লিক করুন।
+                </div>
+            </div>
+        `;
+
+        updateStepVisibility();
+    }
+
+    function updateStepVisibility() {
+        const prob = problems[currentTab];
+        if (prob.isQuestionPaper) return;
+
+        const hint = document.getElementById('promptHint');
+        if (hint) {
+            hint.style.display = currentStep === 0 ? 'block' : 'none';
+        }
+
+        prob.steps.forEach((stepContent, idx) => {
+            const shouldShow = (idx + 1) <= currentStep;
+            if (stepContent.startsWith('ROW_TRIGGER:')) {
+                const rowId = stepContent.split(':')[1];
+                const rowEl = document.getElementById(rowId);
+                if (rowEl) {
+                    rowEl.classList.toggle('visible', shouldShow);
+                }
+            } else {
+                const stepEl = document.getElementById(`step_${idx}`);
+                if (stepEl) {
+                    stepEl.classList.toggle('visible', shouldShow);
+                }
+            }
+        });
+
+        document.getElementById('stepCounter').innerText = `ধাপ: ${toBengaliNum(currentStep)} / ${toBengaliNum(totalSteps)}`;
+        document.getElementById('prevBtn').disabled = (currentStep === 0);
+        document.getElementById('nextBtn').disabled = (currentStep === totalSteps);
+    }
+
+    function changeStep(delta) {
+        const nextVal = currentStep + delta;
+        if (nextVal >= 0 && nextVal <= totalSteps) {
+            currentStep = nextVal;
+            updateStepVisibility();
+        }
+    }
+
+    function resetSteps() {
+        currentStep = 0;
+        updateStepVisibility();
+    }
+
+    function toBengaliNum(num) {
+        const bnDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+        return num.toString().split('').map(d => bnDigits[d] || d).join('');
+    }
+
+    // Initialize with Question Paper view
+    selectProblem(0);
+</script>
+
+</body>
+</html>
