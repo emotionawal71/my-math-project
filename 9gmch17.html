@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>পরিসংখ্যান: সৃজনশীল প্রশ্নের সমাধান ও লেখচিত্র অ্যানিমেশন (নবম-দশম শ্রেণি)</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: #FFFFFF;
+    color: #000000;
+    font-family: 'Hind Siliguri', 'SolaimanLipi', sans-serif;
+    font-weight: 700;
+    line-height: 1.55;
+    padding: 16px;
+    max-width: 1340px;
+    margin: 0 auto;
+  }
+
+  /* Header */
+  .header-box {
+    border: 4px solid #002D62;
+    background-color: #FFFFFF;
+    padding: 16px 20px;
+    margin-bottom: 16px;
+    text-align: center;
+  }
+
+  .main-title {
+    font-size: 34px;
+    font-weight: 800;
+    color: #002D62;
+    margin-bottom: 6px;
+  }
+
+  .sub-title {
+    font-size: 26px;
+    font-weight: 700;
+    color: #B30000;
+  }
+
+  /* Navigation Tabs */
+  .tab-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 18px;
+  }
+
+  .tab-btn {
+    background-color: #FFFFFF;
+    color: #002D62;
+    border: 3.5px solid #002D62;
+    padding: 10px 18px;
+    font-family: 'Hind Siliguri', 'SolaimanLipi', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.1s;
+  }
+
+  .tab-btn:hover {
+    background-color: #002D62;
+    color: #FFFFFF;
+  }
+
+  .tab-btn.active {
+    background-color: #B30000;
+    border-color: #B30000;
+    color: #FFFFFF;
+  }
+
+  /* Step Progress Indicator */
+  .status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    border: 3px solid #000000;
+    padding: 10px 18px;
+    margin-bottom: 18px;
+    background-color: #FFFFFF;
+  }
+
+  .section-badge {
+    font-size: 26px;
+    font-weight: 800;
+    color: #006622;
+  }
+
+  .step-counter {
+    font-size: 23px;
+    font-weight: 800;
+    color: #FFFFFF;
+    background-color: #002D62;
+    padding: 4px 16px;
+  }
+
+  /* Main Slide Workspace */
+  .slide-container {
+    border: 4px solid #000000;
+    background-color: #FFFFFF;
+    padding: 22px;
+    min-height: 470px;
+    margin-bottom: 18px;
+  }
+
+  .body-text {
+    font-size: 24px;
+    font-weight: 700;
+    color: #000000;
+    margin-bottom: 16px;
+  }
+
+  .highlight-red {
+    color: #B30000;
+    font-weight: 800;
+  }
+
+  .highlight-navy {
+    color: #002D62;
+    font-weight: 800;
+  }
+
+  .highlight-green {
+    color: #006622;
+    font-weight: 800;
+  }
+
+  .highlight-purple {
+    color: #4B0082;
+    font-weight: 800;
+  }
+
+  /* Tables */
+  .table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    margin: 14px 0;
+  }
+
+  table.nctb-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #FFFFFF;
+  }
+
+  table.nctb-table th,
+  table.nctb-table td {
+    border: 3.5px solid #000000;
+    padding: 11px 14px;
+    text-align: center;
+    font-size: 24px;
+    font-weight: 800;
+    color: #000000;
+    background-color: #FFFFFF;
+  }
+
+  table.nctb-table th {
+    background-color: #002D62;
+    color: #FFFFFF;
+    font-size: 24px;
+  }
+
+  table.nctb-table tr.active-row td {
+    border-color: #B30000;
+    border-width: 4px;
+    color: #B30000;
+  }
+
+  table.nctb-table tr.total-row td {
+    border-top: 4.5px solid #000000;
+    color: #006622;
+    font-size: 25px;
+  }
+
+  /* Question List Box */
+  .question-list {
+    list-style: none;
+    margin-top: 16px;
+  }
+
+  .question-list li {
+    border-left: 8px solid #002D62;
+    border-top: 2.5px solid #000000;
+    border-right: 2.5px solid #000000;
+    border-bottom: 2.5px solid #000000;
+    padding: 12px 18px;
+    margin-bottom: 12px;
+    font-size: 24px;
+    font-weight: 800;
+    background-color: #FFFFFF;
+  }
+
+  /* Graph + Description Split Layout */
+  .graph-layout {
+    display: grid;
+    grid-template-columns: 1.38fr 1fr;
+    gap: 22px;
+    align-items: start;
+  }
+
+  .graph-layout.full-graph {
+    grid-template-columns: 1fr;
+  }
+
+  @media (max-width: 1024px) {
+    .graph-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .svg-box {
+    border: 3.5px solid #002D62;
+    background-color: #FFFFFF;
+    padding: 8px;
+    width: 100%;
+  }
+
+  .svg-box svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    background-color: #FFFFFF;
+  }
+
+  .explanation-card {
+    border: 3.5px solid #006622;
+    background-color: #FFFFFF;
+    padding: 18px;
+  }
+
+  .explanation-title {
+    font-size: 26px;
+    font-weight: 800;
+    color: #006622;
+    border-bottom: 3px solid #006622;
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+  }
+
+  .exam-note {
+    border: 3px dashed #B30000;
+    padding: 14px 18px;
+    margin-top: 14px;
+    font-size: 22px;
+    font-weight: 700;
+    color: #000000;
+    background-color: #FFFFFF;
+  }
+
+  /* Bottom Teacher Controls */
+  .control-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    padding: 10px 0;
+  }
+
+  .ctrl-btn {
+    background-color: #002D62;
+    color: #FFFFFF;
+    border: 4px solid #000000;
+    padding: 14px 28px;
+    font-family: 'Hind Siliguri', 'SolaimanLipi', sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+    cursor: pointer;
+    min-width: 210px;
+  }
+
+  .ctrl-btn.next-btn {
+    background-color: #006622;
+  }
+
+  .ctrl-btn.reset-btn {
+    background-color: #B30000;
+  }
+
+  .ctrl-btn.zoom-btn {
+    background-color: #4B0082;
+  }
+
+  .ctrl-btn:disabled {
+    background-color: #FFFFFF;
+    color: #002D62;
+    border: 4px dashed #002D62;
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  /* Animations */
+  @keyframes fadeInStep {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .animate-in {
+    animation: fadeInStep 0.35s ease-out forwards;
+  }
+
+  @keyframes drawCurve {
+    from { stroke-dashoffset: 1400; }
+    to { stroke-dashoffset: 0; }
+  }
+
+  .animated-line {
+    stroke-dasharray: 1400;
+    stroke-dashoffset: 1400;
+    animation: drawCurve 1.3s ease-out forwards;
+  }
+
+  @keyframes popPoint {
+    0% { transform: scale(0); }
+    80% { transform: scale(1.25); }
+    100% { transform: scale(1); }
+  }
+
+  .point-pop {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: popPoint 0.4s ease-out forwards;
+  }
+</style>
+</head>
+<body>
+
+  <!-- Header -->
+  <div class="header-box">
+    <div class="main-title">নবম-দশম শ্রেণি — গণিত (অধ্যায় ১৭: পরিসংখ্যান)</div>
+    <div class="sub-title">সৃজনশীল প্রশ্নের ধারাবাহিক সমাধান ও লেখচিত্র অ্যানিমেশন</div>
+  </div>
+
+  <!-- Section Selector Tabs -->
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="selectSection(0)" id="tab-0">উদ্দীপক ও প্রশ্ন</button>
+    <button class="tab-btn" onclick="selectSection(1)" id="tab-1">(ক) ক্রমযোজিত সারণি</button>
+    <button class="tab-btn" onclick="selectSection(2)" id="tab-2">(খ) অজিভ রেখা</button>
+    <button class="tab-btn" onclick="selectSection(3)" id="tab-3">(গ) আয়তলেখ</button>
+    <button class="tab-btn" onclick="selectSection(4)" id="tab-4">(ঘ) গণসংখ্যা বহুভুজ</button>
+  </div>
+
+  <!-- Current Status Bar -->
+  <div class="status-bar">
+    <div class="section-badge" id="sectionTitle">উদ্দীপক ও প্রশ্নাবলি</div>
+    <div class="step-counter" id="stepCounter">ধাপ ১ / ২</div>
+  </div>
+
+  <!-- Main Interactive Content -->
+  <div class="slide-container" id="slideContent"></div>
+
+  <!-- Teacher Presentation Controls -->
+  <div class="control-bar">
+    <button class="ctrl-btn" id="prevBtn" onclick="prevStep()">❮ পূর্ববর্তী ধাপ</button>
+    <button class="ctrl-btn next-btn" id="nextBtn" onclick="nextStep()">পরবর্তী ধাপ ❯</button>
+    <button class="ctrl-btn zoom-btn" id="zoomBtn" onclick="toggleFullGraph()" style="display:none;">পূর্ণ পর্দায় লেখচিত্র ⛶</button>
+    <button class="ctrl-btn reset-btn" onclick="resetSection()">পুনরায় শুরু ↺</button>
+  </div>
+
+<script>
+  let currentSection = 0;
+  let currentStep = 0;
+  let fullGraphMode = false;
+
+  const sectionMeta = [
+    { title: "উদ্দীপক ও প্রশ্নাবলি", totalSteps: 2 },
+    { title: "(ক) ক্রমযোজিত গণসংখ্যা সারণি তৈরি", totalSteps: 7 },
+    { title: "(খ) প্রদত্ত সারণির অজিভ রেখা অঙ্কন", totalSteps: 4 },
+    { title: "(গ) প্রদত্ত সারণি থেকে আয়তলেখ অঙ্কন", totalSteps: 4 },
+    { title: "(ঘ) প্রদত্ত সারণি থেকে গণসংখ্যা বহুভুজ অঙ্কন", totalSteps: 4 }
+  ];
+
+  const rawData = [
+    { clsEn: "45-49", clsBn: "৪৫–৪৯", contBn: "৪৪.৫ – ৪৯.৫", upper: "৪৯.৫", mid: "৪৭", freqEn: "4", freqBn: "৪", cfBn: "৪", calc: "৪" },
+    { clsEn: "50-54", clsBn: "৫০–৫৪", contBn: "৪৯.৫ – ৫৪.৫", upper: "৫৪.৫", mid: "৫২", freqEn: "8", freqBn: "৮", cfBn: "১২", calc: "৪ + ৮ = ১২" },
+    { clsEn: "55-59", clsBn: "৫৫–৫৯", contBn: "৫৪.৫ – ৫৯.৫", upper: "৫৯.৫", mid: "৫৭", freqEn: "10", freqBn: "১০", cfBn: "২২", calc: "১২ + ১০ = ২২" },
+    { clsEn: "60-64", clsBn: "৬০–৬৪", contBn: "৫৯.৫ – ৬৪.৫", upper: "৬৪.৫", mid: "৬২", freqEn: "20", freqBn: "২০", cfBn: "৪২", calc: "২২ + ২০ = ৪২" },
+    { clsEn: "65-69", clsBn: "৬৫–৬৯", contBn: "৬৪.৫ – ৬৯.৫", upper: "৬৯.৫", mid: "৬৭", freqEn: "12", freqBn: "১২", cfBn: "৫৪", calc: "৪২ + ১২ = ৫৪" },
+    { clsEn: "70-74", clsBn: "৭০–৭৪", contBn: "৬৯.৫ – ৭৪.৫", upper: "৭৪.৫", mid: "৭২", freqEn: "6", freqBn: "৬", cfBn: "৬০", calc: "৫৪ + ৬ = ৬০" }
+  ];
+
+  function selectSection(secIndex) {
+    currentSection = secIndex;
+    currentStep = 0;
+    updateUI();
+  }
+
+  function nextStep() {
+    const maxStep = sectionMeta[currentSection].totalSteps - 1;
+    if (currentStep < maxStep) {
+      currentStep++;
+      updateUI();
+    } else if (currentSection < sectionMeta.length - 1) {
+      currentSection++;
+      currentStep = 0;
+      updateUI();
+    }
+  }
+
+  function prevStep() {
+    if (currentStep > 0) {
+      currentStep--;
+      updateUI();
+    } else if (currentSection > 0) {
+      currentSection--;
+      currentStep = sectionMeta[currentSection].totalSteps - 1;
+      updateUI();
+    }
+  }
+
+  function resetSection() {
+    currentStep = 0;
+    updateUI();
+  }
+
+  function toggleFullGraph() {
+    fullGraphMode = !fullGraphMode;
+    updateUI();
+  }
+
+  // Keyboard support for wireless classroom clickers
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'ArrowRight') nextStep();
+    if (e.key === 'ArrowLeft') prevStep();
+  });
+
+  function updateUI() {
+    // Update Tabs
+    for (let i = 0; i < sectionMeta.length; i++) {
+      const btn = document.getElementById('tab-' + i);
+      if (i === currentSection) btn.classList.add('active');
+      else btn.classList.remove('active');
+    }
+
+    // Update Status
+    document.getElementById('sectionTitle').textContent = sectionMeta[currentSection].title;
+    document.getElementById('stepCounter').textContent =
+      'ধাপ ' + toBnNum(currentStep + 1) + ' / ' + toBnNum(sectionMeta[currentSection].totalSteps);
+
+    // Update Buttons
+    document.getElementById('prevBtn').disabled = (currentSection === 0 && currentStep === 0);
+    const isVeryLast = (currentSection === sectionMeta.length - 1 && currentStep === sectionMeta[currentSection].totalSteps - 1);
+    document.getElementById('nextBtn').disabled = isVeryLast;
+
+    // Show/hide graph zoom toggle on graph slides
+    const isGraphStep = (currentSection >= 2 && currentStep >= 1);
+    const zoomBtn = document.getElementById('zoomBtn');
+    zoomBtn.style.display = isGraphStep ? 'inline-block' : 'none';
+    zoomBtn.textContent = fullGraphMode ? 'বর্ণনাসহ দেখুন ☷' : 'পূর্ণ পর্দায় লেখচিত্র ⛶';
+
+    // Render Content
+    const container = document.getElementById('slideContent');
+    if (currentSection === 0) container.innerHTML = renderStemSection(currentStep);
+    else if (currentSection === 1) container.innerHTML = renderPartA(currentStep);
+    else if (currentSection === 2) container.innerHTML = renderPartB(currentStep);
+    else if (currentSection === 3) container.innerHTML = renderPartC(currentStep);
+    else if (currentSection === 4) container.innerHTML = renderPartD(currentStep);
+  }
+
+  function toBnNum(num) {
+    const map = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+    return String(num).split('').map(c => (c >= '0' && c <= '9') ? map[+c] : c).join('');
+  }
+
+  /* ==================== SECTION 0: STEM & QUESTIONS ==================== */
+  function renderStemSection(step) {
+    let html = `<div class="animate-in">
+      <div class="body-text">
+        <span class="highlight-navy">উদ্দীপক:</span> ৫. কোনো শ্রেণির ৬০ জন শিক্ষার্থীর ওজনের (কেজি) গণসংখ্যা নিবেশন সারণি নিম্নরূপ:
+      </div>
+      <div class="table-wrapper">
+        <table class="nctb-table">
+          <tr>
+            <th>শ্রেণিব্যাপ্তি</th>
+            <td>45-49<br><span class="highlight-navy">(৪৫–৪৯)</span></td>
+            <td>50-54<br><span class="highlight-navy">(৫০–৫৪)</span></td>
+            <td>55-59<br><span class="highlight-navy">(৫৫–৫৯)</span></td>
+            <td>60-64<br><span class="highlight-navy">(৬০–৬৪)</span></td>
+            <td>65-69<br><span class="highlight-navy">(৬৫–৬৯)</span></td>
+            <td>70-74<br><span class="highlight-navy">(৭০–৭৪)</span></td>
+          </tr>
+          <tr>
+            <th>গণসংখ্যা</th>
+            <td>4 <span class="highlight-green">(৪)</span></td>
+            <td>8 <span class="highlight-green">(৮)</span></td>
+            <td>10 <span class="highlight-green">(১০)</span></td>
+            <td>20 <span class="highlight-green">(২০)</span></td>
+            <td>12 <span class="highlight-green">(১২)</span></td>
+            <td>6 <span class="highlight-green">(৬)</span></td>
+          </tr>
+        </table>
+      </div>`;
+
+    if (step >= 1) {
+      html += `<div class="animate-in" style="margin-top:20px;">
+        <div class="body-text highlight-red">প্রদত্ত উদ্দীপকের আলোকে সমাধানযোগ্য প্রশ্নসমূহ:</div>
+        <ul class="question-list">
+          <li><span class="highlight-navy">(ক)</span> প্রদত্ত সারণি হতে ক্রমযোজিত গণসংখ্যা সারণি তৈরি কর।</li>
+          <li><span class="highlight-navy">(খ)</span> প্রদত্ত সারণি এর অজিভ রেখা অঙ্কন কর।</li>
+          <li><span class="highlight-navy">(গ)</span> প্রদত্ত সারণি থেকে আয়তলেখ অঙ্কন কর।</li>
+          <li><span class="highlight-navy">(ঘ)</span> প্রদত্ত সারণি থেকে গণসংখ্যা বহুভুজ অঙ্কন কর।</li>
+        </ul>
+      </div>`;
+    } else {
+      html += `<div class="exam-note">
+        শিক্ষার্থীদের জন্য নির্দেশনা: উদ্দীপকে মোট শিক্ষার্থীর সংখ্যা n = ৪ + ৮ + ১০ + ২০ + ১২ + ৬ = ৬০ জন। পরবর্তী ধাপে ক্লিক করে প্রশ্নগুলো দেখুন।
+      </div>`;
+    }
+
+    html += `</div>`;
+    return html;
+  }
+
+  /* ==================== SECTION 1: (ক) CUMULATIVE FREQUENCY ==================== */
+  function renderPartA(step) {
+    // step 0..5 -> reveal rows 1..6; step 6 -> final summary
+    const visibleRows = Math.min(step + 1, 6);
+    let rowsHtml = '';
+
+    for (let i = 0; i < visibleRows; i++) {
+      const r = rawData[i];
+      const isCurrent = (i === step && step < 6);
+      rowsHtml += `<tr class="${isCurrent ? 'active-row animate-in' : ''}">
+        <td>${r.clsBn}</td>
+        <td>${r.freqBn}</td>
+        <td>${r.calc}</td>
+        <td><strong>${r.cfBn}</strong></td>
+      </tr>`;
+    }
+
+    if (step === 6) {
+      rowsHtml += `<tr class="total-row animate-in">
+        <td>মোট</td>
+        <td>n = ৬০</td>
+        <td colspan="2">সর্বশেষ ক্রমযোজিত গণসংখ্যা = ৬০</td>
+      </tr>`;
+    }
+
+    let stepGuide = '';
+    if (step < 6) {
+      const cur = rawData[step];
+      stepGuide = `<div class="exam-note animate-in">
+        <span class="highlight-red">চলমান ধাপ (${toBnNum(step + 1)}/৬):</span> 
+        <strong>${cur.clsBn}</strong> শ্রেণির গণসংখ্যা <strong>${cur.freqBn}</strong>। 
+        পূর্ববর্তী ক্রমযোজিত গণসংখ্যার সাথে যোগ করে পাই: <span class="highlight-navy">${cur.calc}</span>।
+      </div>`;
+    } else {
+      stepGuide = `<div class="exam-note animate-in">
+        <span class="highlight-green">বোর্ড পরীক্ষার ফলাফল যাচাই:</span> সর্বশেষ শ্রেণির ক্রমযোজিত গণসংখ্যা (<strong>৬০</strong>) এবং মোট গণসংখ্যা (<strong>n = ৬০</strong>) পরস্পর সমান। সুতরাং ক্রমযোজিত গণসংখ্যা সারণিটি সম্পূর্ণ সঠিক।
+      </div>`;
+    }
+
+    return `<div class="animate-in">
+      <div class="body-text">
+        <span class="highlight-navy">(ক) সমাধান:</span> প্রদত্ত গণসংখ্যা নিবেশন সারণি হতে ক্রমযোজিত গণসংখ্যা সারণি নিচে তৈরি করা হলো:
+      </div>
+      <div class="table-wrapper">
+        <table class="nctb-table">
+          <thead>
+            <tr>
+              <th>শ্রেণিব্যাপ্তি</th>
+              <th>গণসংখ্যা</th>
+              <th>হিসাব প্রক্রিয়া</th>
+              <th>ক্রমযোজিত গণসংখ্যা</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rowsHtml}
+          </tbody>
+        </table>
+      </div>
+      ${stepGuide}
+    </div>`;
+  }
+
+  /* ==================== SECTION 2: (খ) OGIVE CURVE ==================== */
+  function renderPartB(step) {
+    if (step === 0) {
+      let rows = rawData.map(r => `<tr>
+        <td>${r.clsBn}</td>
+        <td class="highlight-navy">${r.contBn}</td>
+        <td>${r.freqBn}</td>
+        <td class="highlight-red">${r.cfBn}</td>
+      </tr>`).join('');
+
+      return `<div class="animate-in">
+        <div class="body-text">
+          <span class="highlight-navy">(খ) সমাধান — ধাপ ১ (প্রয়োজনীয় সারণি):</span> অজিভ রেখা অঙ্কনের জন্য অবিচ্ছিন্ন শ্রেণিসীমা ও ক্রমযোজিত গণসংখ্যা সারণি তৈরি করা হলো:
+        </div>
+        <div class="table-wrapper">
+          <table class="nctb-table">
+            <thead>
+              <tr>
+                <th>শ্রেণিব্যাপ্তি</th>
+                <th>অবিচ্ছিন্ন শ্রেণিসীমা</th>
+                <th>গণসংখ্যা</th>
+                <th>ক্রমযোজিত গণসংখ্যা</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+        <div class="exam-note">
+          <span class="highlight-purple">সূত্র নোট:</span> প্রতিটি শ্রেণির নিম্নসীমা থেকে ০.৫ বিয়োগ এবং উচ্চসীমার সাথে ০.৫ যোগ করে অবিচ্ছিন্ন শ্রেণিসীমা নির্ণয় করা হয়েছে।
+        </div>
+      </div>`;
+    }
+
+    // Steps 1, 2, 3: SVG Graph + Explanation
+    const svgHtml = buildOgiveSVG(step);
+    let descHtml = '';
+
+    if (step === 1) {
+      descHtml = `<div class="explanation-title">ধাপ ২: অক্ষ ও স্কেল নির্ধারণ</div>
+        <div class="body-text">
+          ১. ছক কাগজে পরস্পর লম্ব দুটি অক্ষ <strong>OX</strong> ও <strong>OY</strong> আঁকা হলো।<br><br>
+          ২. <strong>X-অক্ষ</strong> বরাবর অবিচ্ছিন্ন শ্রেণিসীমার উচ্চসীমা (ক্ষুদ্রতম বর্গের প্রতি ১ ঘর = ১ একক) এবং <strong>Y-অক্ষ</strong> বরাবর ক্রমযোজিত গণসংখ্যা (ক্ষুদ্রতম বর্গের প্রতি ১ ঘর = ২ একক) নেওয়া হলো।<br><br>
+          ৩. মূলবিন্দু O(০) থেকে ৪৪.৫ পর্যন্ত সংখ্যাগুলো বিদ্যমান বোঝাতে X-অক্ষে <span class="highlight-red">ভাঙ্গা চিহ্ন (ছেদচিহ্ন)</span> ব্যবহার করা হয়েছে।
+        </div>`;
+    } else if (step === 2) {
+      descHtml = `<div class="explanation-title">ধাপ ৩: বিন্দুসমূহ স্থাপন</div>
+        <div class="body-text">
+          প্রথম শ্রেণির নিম্নসীমা <strong>৪৪.৫</strong>-এ ক্রমযোজিত গণসংখ্যা <strong>০</strong> ধরে পর্যায়ক্রমে উচ্চসীমার বিপরীতে বিন্দুগুলো স্থাপন করি:<br><br>
+          <span class="highlight-navy">• (৪৪.৫, ০) &nbsp; • (৪৯.৫, ৪)<br>
+          • (৫৪.৫, ১২) &nbsp;• (৫৯.৫, ২২)<br>
+          • (৬৪.৫, ৪২) &nbsp;• (৬৯.৫, ৫৪)<br>
+          • (৭৪.৫, ৬০)</span>
+        </div>`;
+    } else {
+      descHtml = `<div class="explanation-title">ধাপ ৪: অজিভ রেখা সম্পন্নকরণ</div>
+        <div class="body-text">
+          স্থাপিত বিন্দুগুলো পরপর রেখাংশ দ্বারা যুক্ত করে ঊর্ধ্বগামী <span class="highlight-red">অজিভ রেখা</span> পাওয়া গেল।
+        </div>
+        <div class="exam-note">
+          <strong>পরীক্ষার খাতায় লেখার বিবরণ:</strong> ছক কাগজে X-অক্ষ বরাবর অবিচ্ছিন্ন শ্রেণিসীমার উচ্চসীমা (১ ঘর = ১ একক) এবং Y-অক্ষ বরাবর ক্রমযোজিত গণসংখ্যা (১ ঘর = ২ একক) নিয়ে বিন্দুগুলো স্থাপন করে পরপর যোগ করে নির্ণেয় অজিভ রেখা অঙ্কন করা হলো। মূলবিন্দু থেকে ৪৪.৫ পর্যন্ত বোঝাতে ভাঙ্গা চিহ্ন ব্যবহার করা হয়েছে।
+        </div>`;
+    }
+
+    return `<div class="graph-layout ${fullGraphMode ? 'full-graph' : ''} animate-in">
+      <div class="svg-box">${svgHtml}</div>
+      ${fullGraphMode ? '' : `<div class="explanation-card">${descHtml}</div>`}
+    </div>`;
+  }
+
+  function buildOgiveSVG(step) {
+    // X ticks: 44.5, 49.5, 54.5, 59.5, 64.5, 69.5, 74.5 -> x = 175 + i*95
+    // Y ticks: 0, 10, 20, 30, 40, 50, 60 -> y = 430 - cf*5.8
+    const xTicks = ["৪৪.৫", "৪৯.৫", "৫৪.৫", "৫৯.৫", "৬৪.৫", "৬৯.৫", "৭৪.৫"];
+    const yVals = [0, 4, 12, 22, 42, 54, 60];
+    const yValBn = ["০", "৪", "১২", "২২", "৪২", "৫৪", "৬০"];
+
+    let gridLines = '';
+    // Vertical grid lines (Forest Green authentic graph lines)
+    for (let x = 175; x <= 795; x += 95) {
+      gridLines += `<line x1="${x}" y1="55" x2="${x}" y2="430" stroke="#006622" stroke-width="1.6" stroke-opacity="0.35"/>`;
+    }
+    // Horizontal grid lines for 0..60 step 10
+    for (let cf = 0; cf <= 60; cf += 10) {
+      const y = 430 - cf * 5.8;
+      gridLines += `<line x1="90" y1="${y}" x2="795" y2="${y}" stroke="#006622" stroke-width="1.6" stroke-opacity="0.35"/>`;
+      gridLines += `<line x1="82" y1="${y}" x2="90" y2="${y}" stroke="#000000" stroke-width="4"/>`;
+      gridLines += `<text x="74" y="${y + 8}" text-anchor="end" font-size="22" font-weight="900" fill="#000000">${toBnNum(cf)}</text>`;
+    }
+
+    let xLabels = '';
+    for (let i = 0; i < xTicks.length; i++) {
+      const x = 175 + i * 95;
+      xLabels += `<line x1="${x}" y1="430" x2="${x}" y2="440" stroke="#000000" stroke-width="4"/>`;
+      xLabels += `<text x="${x}" y="468" text-anchor="middle" font-size="21" font-weight="900" fill="#000000">${xTicks[i]}</text>`;
+    }
+
+    let pointsSvg = '';
+    let polyPoints = [];
+    const labelOffsets = [
+      { dx: 0, dy: -22, anchor: "middle" },
+      { dx: 0, dy: -24, anchor: "middle" },
+      { dx: -14, dy: -20, anchor: "end" },
+      { dx: -14, dy: -20, anchor: "end" },
+      { dx: -14, dy: -18, anchor: "end" },
+      { dx: -14, dy: -20, anchor: "end" },
+      { dx: 0, dy: -24, anchor: "middle" }
+    ];
+
+    for (let i = 0; i < xTicks.length; i++) {
+      const px = 175 + i * 95;
+      const py = +(430 - yVals[i] * 5.8).toFixed(1);
+      polyPoints.push(`${px},${py}`);
+
+      if (step >= 2) {
+        if (yVals[i] > 0) {
+          pointsSvg += `<line x1="${px}" y1="430" x2="${px}" y2="${py}" stroke="#4B0082" stroke-width="3.5" stroke-dasharray="6,4"/>`;
+        }
+        const off = labelOffsets[i];
+        pointsSvg += `<circle cx="${px}" cy="${py}" r="7.5" fill="#002D62" stroke="#FFFFFF" stroke-width="2" class="point-pop"/>`;
+        pointsSvg += `<text x="${px + off.dx}" y="${py + off.dy}" text-anchor="${off.anchor}" font-size="21" font-weight="900" fill="#B30000">(${xTicks[i]}, ${yValBn[i]})</text>`;
+      }
+    }
+
+    let curveSvg = '';
+    if (step >= 3) {
+      curveSvg = `<polyline points="${polyPoints.join(' ')}" fill="none" stroke="#B30000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" class="animated-line"/>`;
+    }
+
+    return `<svg viewBox="0 0 860 525" xmlns="http://www.w3.org/2000/svg">
+      <!-- Graph Grid -->
+      ${gridLines}
+      <!-- Y Axis -->
+      <line x1="90" y1="435" x2="90" y2="35" stroke="#000000" stroke-width="4.5"/>
+      <polygon points="90,22 81,42 99,42" fill="#000000"/>
+      <text x="90" y="18" text-anchor="middle" font-size="22" font-weight="900" fill="#000000">Y</text>
+      <!-- X Axis with Kink (ভাঙ্গা চিহ্ন) -->
+      <path d="M 86,430 L 116,430 L 125,413 L 139,447 L 148,430 L 822,430" fill="none" stroke="#000000" stroke-width="4.5"/>
+      <polygon points="836,430 816,421 816,439" fill="#000000"/>
+      <text x="846" y="437" text-anchor="start" font-size="22" font-weight="900" fill="#000000">X</text>
+      <text x="68" y="458" text-anchor="middle" font-size="22" font-weight="900" fill="#000000">O</text>
+      <!-- Tick Labels -->
+      ${xLabels}
+      <!-- Axis Titles -->
+      <text x="465" y="512" text-anchor="middle" font-size="23" font-weight="900" fill="#002D62">অবিচ্ছিন্ন শ্রেণিসীমার উচ্চসীমা (ওজন কেজিতে) ⟶</text>
+      <text x="26" y="245" text-anchor="middle" font-size="23" font-weight="900" fill="#002D62" transform="rotate(-90 26,245)">ক্রমযোজিত গণসংখ্যা ⟶</text>
+      <!-- Scale Box -->
+      <rect x="115" y="42" width="295" height="66" fill="#FFFFFF" stroke="#002D62" stroke-width="3"/>
+      <text x="127" y="70" font-size="20" font-weight="900" fill="#000000">X-অক্ষে: ১ ঘর = ১ একক</text>
+      <text x="127" y="97" font-size="20" font-weight="900" fill="#000000">Y-অক্ষে: ১ ঘর = ২ একক</text>
+      <!-- Curve & Points -->
+      ${curveSvg}
+      ${pointsSvg}
+    </svg>`;
+  }
+
+  /* ==================== SECTION 3: (গ) HISTOGRAM ==================== */
+  function renderPartC(step) {
+    if (step === 0) {
+      let rows = rawData.map(r => `<tr>
+        <td>${r.clsBn}</td>
+        <td class="highlight-navy">${r.contBn}</td>
+        <td class="highlight-red">${r.freqBn}</td>
+      </tr>`).join('');
+
+      return `<div class="animate-in">
+        <div class="body-text">
+          <span class="highlight-navy">(গ) সমাধান — ধাপ ১ (আয়তলেখের সারণি):</span> প্রদত্ত সারণির শ্রেণিব্যাপ্তিগুলো বিচ্ছিন্ন। আয়তলেখ অঙ্কনের জন্য অবিচ্ছিন্ন শ্রেণিসীমা নির্ণয় করে সারণি তৈরি করা হলো:
+        </div>
+        <div class="table-wrapper">
+          <table class="nctb-table">
+            <thead>
+              <tr>
+                <th>শ্রেণিব্যাপ্তি</th>
+                <th>অবিচ্ছিন্ন শ্রেণিসীমা</th>
+                <th>গণসংখ্যা</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rows}
+              <tr class="total-row">
+                <td colspan="2">মোট গণসংখ্যা</td>
+                <td>n = ৬০</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="exam-note">
+          <span class="highlight-purple">লক্ষ্য করি:</span> অবিচ্ছিন্ন করার ফলে ১ম শ্রেণির উচ্চসীমা (৪৯.৫) এবং ২য় শ্রেণির নিম্নসীমা (৪৯.৫) একই বিন্দুতে মিলিত হয়েছে, তাই আয়তক্ষেত্রগুলো পরস্পর সংলগ্ন হবে।
+        </div>
+      </div>`;
+    }
+
+    const svgHtml = buildHistogramSVG(step);
+    let descHtml = '';
+
+    if (step === 1) {
+      descHtml = `<div class="explanation-title">ধাপ ২: অক্ষ ও স্কেল নির্ধারণ</div>
+        <div class="body-text">
+          ১. ছক কাগজে <strong>X-অক্ষ</strong> বরাবর অবিচ্ছিন্ন শ্রেণিসীমা (ক্ষুদ্রতম বর্গের প্রতি ১ ঘর = ১ একক) নেওয়া হলো।<br><br>
+          ২. <strong>Y-অক্ষ</strong> বরাবর গণসংখ্যা (ক্ষুদ্রতম বর্গের প্রতি ১ ঘর = ১ একক) নেওয়া হলো।<br><br>
+          ৩. মূলবিন্দু O থেকে ৪৪.৫ পর্যন্ত সংখ্যাগুলো বোঝাতে X-অক্ষে <span class="highlight-red">ভাঙ্গা চিহ্ন</span> ব্যবহার করা হয়েছে।
+        </div>`;
+    } else if (step === 2) {
+      descHtml = `<div class="explanation-title">ধাপ ৩: আয়তক্ষেত্রসমূহ অঙ্কন</div>
+        <div class="body-text">
+          প্রতিটি অবিচ্ছিন্ন শ্রেণিব্যাপ্তিকে ভূমি এবং সংশ্লিষ্ট গণসংখ্যাকে উচ্চতা ধরে পর্যায়ক্রমে ৬টি সংলগ্ন আয়তক্ষেত্র অঙ্কন করি:<br><br>
+          <span class="highlight-navy">• ৪৪.৫–৪৯.৫ : উচ্চতা ৪ একক<br>
+          • ৪৯.৫–৫৪.৫ : উচ্চতা ৮ একক<br>
+          • ৫৪.৫–৫৯.৫ : উচ্চতা ১০ একক<br>
+          • ৫৯.৫–৬৪.৫ : উচ্চতা ২০ একক (সর্বোচ্চ)<br>
+          • ৬৪.৫–৬৯.৫ : উচ্চতা ১২ একক<br>
+          • ৬৯.৫–৭৪.৫ : উচ্চতা ৬ একক</span>
+        </div>`;
+    } else {
+      descHtml = `<div class="explanation-title">ধাপ ৪: সম্পূর্ণ আয়তলেখ</div>
+        <div class="body-text">
+          অঙ্কিত সংলগ্ন আয়তক্ষেত্রগুলোর সমষ্টিই হলো প্রদত্ত উপাত্তের নির্ণেয় <span class="highlight-red">আয়তলেখ</span>।
+        </div>
+        <div class="exam-note">
+          <strong>পরীক্ষার খাতায় লেখার বিবরণ:</strong> ছক কাগজে X-অক্ষ বরাবর অবিচ্ছিন্ন শ্রেণিসীমা (১ ঘর = ১ একক) এবং Y-অক্ষ বরাবর গণসংখ্যা (১ ঘর = ১ একক) নিয়ে প্রতিটি শ্রেণির গণসংখ্যার সমান উচ্চতাবিশিষ্ট পরপর সংলগ্ন আয়তক্ষেত্র অঙ্কন করে নির্ণেয় আয়তলেখ পাওয়া গেল। মূলবিন্দু থেকে ৪৪.৫ পর্যন্ত বোঝাতে ভাঙ্গা চিহ্ন ব্যবহার করা হয়েছে।
+        </div>`;
+    }
+
+    return `<div class="graph-layout ${fullGraphMode ? 'full-graph' : ''} animate-in">
+      <div class="svg-box">${svgHtml}</div>
+      ${fullGraphMode ? '' : `<div class="explanation-card">${descHtml}</div>`}
+    </div>`;
+  }
+
+  function buildHistogramSVG(step) {
+    // X ticks: 44.5 .. 74.5 -> x = 175 + i*95
+    // Y ticks: 0, 5, 10, 15, 20, 25 -> y = 430 - f*14
+    const xTicks = ["৪৪.৫", "৪৯.৫", "৫৪.৫", "৫৯.৫", "৬৪.৫", "৬৯.৫", "৭৪.৫"];
+    const freqs = [4, 8, 10, 20, 12, 6];
+    const freqsBn = ["৪", "৮", "১০", "২০", "১২", "৬"];
+
+    let gridLines = '';
+    for (let x = 175; x <= 795; x += 95) {
+      gridLines += `<line x1="${x}" y1="65" x2="${x}" y2="430" stroke="#006622" stroke-width="1.6" stroke-opacity="0.35"/>`;
+    }
+    for (let f = 0; f <= 25; f += 5) {
+      const y = 430 - f * 14;
+      gridLines += `<line x1="90" y1="${y}" x2="795" y2="${y}" stroke="#006622" stroke-width="1.6" stroke-opacity="0.35"/>`;
+      gridLines += `<line x1="82" y1="${y}" x2="90" y2="${y}" stroke="#000000" stroke-width="4"/>`;
+      gridLines += `<text x="74" y="${y + 8}" text-anchor="end" font-size="22" font-weight="900" fill="#000000">${toBnNum(f)}</text>`;
+    }
+
+    let xLabels = '';
+    for (let i = 0; i < xTicks.length; i++) {
+      const x = 175 + i * 95;
+      xLabels += `<line x1="${x}" y1="430" x2="${x}" y2="440" stroke="#000000" stroke-width="4"/>`;
+      xLabels += `<text x="${x}" y="468" text-anchor="middle" font-size="21" font-weight="900" fill="#000000">${xTicks[i]}</text>`;
+    }
+
+    let barsSvg = '';
+    if (step >= 2) {
+      for (let i = 0; i < freqs.length; i++) {
+        const bx = 175 + i * 95;
+        const bh = freqs[i] * 14;
+        const by = 430 - bh;
+        const borderColor = (step === 3 && freqs[i] === 20) ? "#B30000" : "#002D62";
+        barsSvg += `<g class="animate-in">
+          <rect x="${bx}" y="${by}" width="95" height="${bh}" fill="url(#hatchNavy)" stroke="${borderColor}" stroke-width="4.5"/>
+          <rect x="${bx + 27}" y="${by - 34}" width="41" height="28" fill="#FFFFFF"/>
+          <text x="${bx + 47.5}" y="${by - 12}" text-anchor="middle" font-size="23" font-weight="900" fill="#B30000">${freqsBn[i]}</text>
+        </g>`;
+      }
+    }
+
+    return `<svg viewBox="0 0 860 525" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <!-- Authentic High-Contrast Diagonal Pencil Hatch on Pure White -->
+        <pattern id="hatchNavy" width="12" height="12" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+          <rect width="12" height="12" fill="#FFFFFF"/>
+          <line x1="0" y1="0" x2="0" y2="12" stroke="#002D62" stroke-width="3.2"/>
+        </pattern>
+      </defs>
+      ${gridLines}
+      <!-- Bars -->
+      ${barsSvg}
+      <!-- Y Axis -->
+      <line x1="90" y1="435" x2="90" y2="35" stroke="#000000" stroke-width="4.5"/>
+      <polygon points="90,22 81,42 99,42" fill="#000000"/>
+      <text x="90" y="18" text-anchor="middle" font-size="22" font-weight="900" fill="#000000">Y</text>
+      <!-- X Axis with Kink -->
+      <path d="M 86,430 L 116,430 L 125,413 L 139,447 L 148,430 L 822,430" fill="none" stroke="#000000" stroke-width="4.5"/>
+      <polygon points="836,430 816,421 816,439" fill="#000000"/>
+      <text x="846" y="437" text-anchor="start" font-size="22" font-weight="900" fill="#000000">X</text>
+      <text x="68" y="458" text-anchor="middle" font-size="22" font-weight="900" fill="#000000">O</text>
+      ${xLabels}
+      <!-- Titles -->
+      <text x="465" y="512" text-anchor="middle" font-size="23" font-weight="900" fill="#002D62">অবিচ্ছিন্ন শ্রেণিসীমা (ওজন কেজিতে) ⟶</text>
+      <text x="26" y="245" text-anchor="middle" font-size="23" font-weight="900" fill="#002D62" transform="rotate(-90 26,245)">গণসংখ্যা ⟶</text>
+      <!-- Scale Box -->
+      <rect x="115" y="42" width="295" height="66" fill="#FFFFFF" stroke="#002D62" stroke-width="3"/>
+      <text x="127" y="70" font-size="20" font-weight="900" fill="#000000">X-অক্ষে: ১ ঘর = ১ একক</text>
+      <text x="127" y="97" font-size="20" font-weight="900" fill="#000000">Y-অক্ষে: ১ ঘর = ১ একক</text>
+    </svg>`;
+  }
+
+  /* ==================== SECTION 4: (ঘ) FREQUENCY POLYGON ==================== */
+  function renderPartD(step) {
+    if (step === 0) {
+      let rows = rawData.map(r => {
+        const parts = r.clsBn.split('–');
+        return `<tr>
+          <td>${r.clsBn}</td>
+          <td class="highlight-navy">(${parts[0]} + ${parts[1]}) ÷ ২ = <strong>${r.mid}</strong></td>
+          <td class="highlight-red">${r.freqBn}</td>
+        </tr>`;
+      }).join('');
+
+      return `<div class="animate-in">
+        <div class="body-text">
+          <span class="highlight-navy">(ঘ) সমাধান — ধাপ ১ (শ্রেণি মধ্যমান নির্ণয় সারণি):</span> গণসংখ্যা বহুভুজ অঙ্কনের জন্য শ্রেণি মধ্যমান নির্ণয় করে সারণি তৈরি করা হলো:
+        </div>
+        <div class="table-wrapper">
+          <table class="nctb-table">
+            <thead>
+              <tr>
+                <th>শ্রেণিব্যাপ্তি</th>
+                <th>শ্রেণি মধ্যমান = (নিম্নসীমা + উচ্চসীমা) ÷ ২</th>
+                <th>গণসংখ্যা</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+        <div class="exam-note">
+          <span class="highlight-green">বহুভুজ আবদ্ধকরণ নিয়ম:</span> বহুভুজটিকে X-অক্ষের সাথে আবদ্ধ করতে ১ম শ্রেণির পূর্ববর্তী শ্রেণির মধ্যমান <strong>৪২</strong> (গণসংখ্যা ০) এবং শেষ শ্রেণির পরবর্তী শ্রেণির মধ্যমান <strong>৭৭</strong> (গণসংখ্যা ০) নেওয়া হবে।
+        </div>
+      </div>`;
+    }
+
+    const svgHtml = buildPolygonSVG(step);
+    let descHtml = '';
+
+    if (step === 1) {
+      descHtml = `<div class="explanation-title">ধাপ ২: অক্ষ ও মধ্যমান স্থাপন</div>
+        <div class="body-text">
+          ১. ছক কাগজে <strong>X-অক্ষ</strong> বরাবর শ্রেণি মধ্যমান (ক্ষুদ্রতম বর্গের প্রতি ১ ঘর = ১ একক) এবং <strong>Y-অক্ষ</strong> বরাবর গণসংখ্যা (প্রতি ১ ঘর = ১ একক) নেওয়া হলো।<br><br>
+          ২. মূলবিন্দু O থেকে ৪২ পর্যন্ত বোঝাতে X-অক্ষে <span class="highlight-red">ভাঙ্গা চিহ্ন</span> ব্যবহার করা হয়েছে।<br><br>
+          ৩. X-অক্ষে মধ্যমান <strong>৪২, ৪৭, ৫২, ৫৭, ৬২, ৬৭, ৭২, ৭৭</strong> চিহ্নিত করা হলো।
+        </div>`;
+    } else if (step === 2) {
+      descHtml = `<div class="explanation-title">ধাপ ৩: বিন্দুসমূহ স্থাপন</div>
+        <div class="body-text">
+          প্রতিটি শ্রেণির মধ্যমানের বিপরীতে গণসংখ্যা অনুযায়ী বিন্দুগুলো স্থাপন করি:<br><br>
+          <span class="highlight-navy">• (৪২, ০) &nbsp; • (৪৭, ৪)<br>
+          • (৫২, ৮) &nbsp; • (৫৭, ১০)<br>
+          • (৬২, ২০) &nbsp;• (৬৭, ১২)<br>
+          • (৭২, ৬) &nbsp; • (৭৭, ০)</span>
+        </div>`;
+    } else {
+      descHtml = `<div class="explanation-title">ধাপ ৪: গণসংখ্যা বহুভুজ সম্পন্নকরণ</div>
+        <div class="body-text">
+          স্থাপিত বিন্দুগুলো সরলরেখা দ্বারা পরপর যুক্ত করে X-অক্ষের সাথে আবদ্ধ নির্ণেয় <span class="highlight-red">গণসংখ্যা বহুভুজ</span> পাওয়া গেল।
+        </div>
+        <div class="exam-note">
+          <strong>পরীক্ষার খাতায় লেখার বিবরণ:</strong> ছক কাগজে X-অক্ষ বরাবর শ্রেণি মধ্যমান (১ ঘর = ১ একক) এবং Y-অক্ষ বরাবর গণসংখ্যা (১ ঘর = ১ একক) নিয়ে বিন্দুগুলো স্থাপন করা হলো। প্রথম শ্রেণির পূর্ববর্তী মধ্যমান ৪২ ও শেষ শ্রেণির পরবর্তী মধ্যমান ৭৭ বিন্দুতে রেখাটি X-অক্ষের সাথে মিলিত করে নির্ণেয় গণসংখ্যা বহুভুজ অঙ্কন করা হলো।
+        </div>`;
+    }
+
+    return `<div class="graph-layout ${fullGraphMode ? 'full-graph' : ''} animate-in">
+      <div class="svg-box">${svgHtml}</div>
+      ${fullGraphMode ? '' : `<div class="explanation-card">${descHtml}</div>`}
+    </div>`;
+  }
+
+  function buildPolygonSVG(step) {
+    // X midpoints: 42, 47, 52, 57, 62, 67, 72, 77 -> x = 165 + i*84
+    // Y ticks: 0, 5, 10, 15, 20, 25 -> y = 430 - f*14
+    const mids = ["৪২", "৪৭", "৫২", "৫৭", "৬২", "৬৭", "৭২", "৭৭"];
+    const freqs = [0, 4, 8, 10, 20, 12, 6, 0];
+    const freqsBn = ["০", "৪", "৮", "১০", "২০", "১২", "৬", "০"];
+
+    let gridLines = '';
+    for (let i = 0; i < mids.length; i++) {
+      const x = 165 + i * 84;
+      gridLines += `<line x1="${x}" y1="65" x2="${x}" y2="430" stroke="#006622" stroke-width="1.6" stroke-opacity="0.35"/>`;
+    }
+    for (let f = 0; f <= 25; f += 5) {
+      const y = 430 - f * 14;
+      gridLines += `<line x1="90" y1="${y}" x2="795" y2="${y}" stroke="#006622" stroke-width="1.6" stroke-opacity="0.35"/>`;
+      gridLines += `<line x1="82" y1="${y}" x2="90" y2="${y}" stroke="#000000" stroke-width="4"/>`;
+      gridLines += `<text x="74" y="${y + 8}" text-anchor="end" font-size="22" font-weight="900" fill="#000000">${toBnNum(f)}</text>`;
+    }
+
+    let xLabels = '';
+    for (let i = 0; i < mids.length; i++) {
+      const x = 165 + i * 84;
+      xLabels += `<line x1="${x}" y1="430" x2="${x}" y2="440" stroke="#000000" stroke-width="4"/>`;
+      xLabels += `<text x="${x}" y="468" text-anchor="middle" font-size="22" font-weight="900" fill="#000000">${mids[i]}</text>`;
+    }
+
+    const labelOffsets = [
+      { dx: 0, dy: -22, anchor: "middle" },
+      { dx: -12, dy: -18, anchor: "end" },
+      { dx: -12, dy: -18, anchor: "end" },
+      { dx: -12, dy: -18, anchor: "end" },
+      { dx: 0, dy: -22, anchor: "middle" },
+      { dx: 12, dy: -18, anchor: "start" },
+      { dx: 12, dy: -18, anchor: "start" },
+      { dx: 0, dy: -22, anchor: "middle" }
+    ];
+
+    let pointsSvg = '';
+    let polyCoords = [];
+
+    for (let i = 0; i < mids.length; i++) {
+      const px = 165 + i * 84;
+      const py = 430 - freqs[i] * 14;
+      polyCoords.push(`${px},${py}`);
+
+      if (step >= 2) {
+        if (freqs[i] > 0) {
+          pointsSvg += `<line x1="${px}" y1="430" x2="${px}" y2="${py}" stroke="#4B0082" stroke-width="3.5" stroke-dasharray="6,4"/>`;
+        }
+        const off = labelOffsets[i];
+        pointsSvg += `<circle cx="${px}" cy="${py}" r="7.5" fill="#002D62" stroke="#FFFFFF" stroke-width="2" class="point-pop"/>`;
+        pointsSvg += `<text x="${px + off.dx}" y="${py + off.dy}" text-anchor="${off.anchor}" font-size="21" font-weight="900" fill="#B30000">(${mids[i]}, ${freqsBn[i]})</text>`;
+      }
+    }
+
+    let polyLineSvg = '';
+    if (step >= 3) {
+      polyLineSvg = `<polyline points="${polyCoords.join(' ')}" fill="none" stroke="#B30000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" class="animated-line"/>`;
+    }
+
+    return `<svg viewBox="0 0 860 525" xmlns="http://www.w3.org/2000/svg">
+      ${gridLines}
+      <!-- Y Axis -->
+      <line x1="90" y1="435" x2="90" y2="35" stroke="#000000" stroke-width="4.5"/>
+      <polygon points="90,22 81,42 99,42" fill="#000000"/>
+      <text x="90" y="18" text-anchor="middle" font-size="22" font-weight="900" fill="#000000">Y</text>
+      <!-- X Axis with Kink -->
+      <path d="M 86,430 L 112,430 L 120,413 L 132,447 L 140,430 L 822,430" fill="none" stroke="#000000" stroke-width="4.5"/>
+      <polygon points="836,430 816,421 816,439" fill="#000000"/>
+      <text x="846" y="437" text-anchor="start" font-size="22" font-weight="900" fill="#000000">X</text>
+      <text x="68" y="458" text-anchor="middle" font-size="22" font-weight="900" fill="#000000">O</text>
+      ${xLabels}
+      <!-- Titles -->
+      <text x="465" y="512" text-anchor="middle" font-size="23" font-weight="900" fill="#002D62">শ্রেণি মধ্যমান (ওজন কেজিতে) ⟶</text>
+      <text x="26" y="245" text-anchor="middle" font-size="23" font-weight="900" fill="#002D62" transform="rotate(-90 26,245)">গণসংখ্যা ⟶</text>
+      <!-- Scale Box -->
+      <rect x="112" y="42" width="290" height="66" fill="#FFFFFF" stroke="#002D62" stroke-width="3"/>
+      <text x="124" y="70" font-size="20" font-weight="900" fill="#000000">X-অক্ষে: ১ ঘর = ১ একক</text>
+      <text x="124" y="97" font-size="20" font-weight="900" fill="#000000">Y-অক্ষে: ১ ঘর = ১ একক</text>
+      <!-- Polygon & Points -->
+      ${polyLineSvg}
+      ${pointsSvg}
+    </svg>`;
+  }
+
+  // Initialize on load
+  updateUI();
+</script>
+</body>
+</html>
