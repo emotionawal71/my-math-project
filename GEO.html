@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ত্রিভুজ অঙ্কন (তিনটি বাহু প্রদত্ত) - ইন্টারঅ্যাক্টিভ অ্যানিমেশন</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: #FFFFFF;
+    color: #000000;
+    font-family: 'SolaimanLipi', 'Kalpurush', 'Noto Sans Bengali', sans-serif;
+    line-height: 1.55;
+    padding: 14px;
+  }
+
+  .container {
+    max-width: 1400px;
+    margin: 0 auto;
+    background-color: #FFFFFF;
+  }
+
+  .header-box {
+    border: 4px solid #000000;
+    border-radius: 10px;
+    padding: 12px 18px;
+    margin-bottom: 16px;
+    text-align: center;
+    background-color: #FFFFFF;
+  }
+
+  .header-box h1 {
+    font-size: 28px;
+    font-weight: 800;
+    color: #000000;
+  }
+
+  .main-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 18px;
+    align-items: start;
+  }
+
+  .canvas-panel {
+    border: 4px solid #000000;
+    border-radius: 10px;
+    background-color: #FFFFFF;
+    padding: 10px;
+  }
+
+  .status-banner {
+    background-color: #002B80;
+    color: #FFFFFF;
+    font-size: 21px;
+    font-weight: 800;
+    text-align: center;
+    padding: 8px 14px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+  }
+
+  svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    background-color: #FFFFFF;
+  }
+
+  .info-panel {
+    border: 4px solid #000000;
+    border-radius: 10px;
+    padding: 16px;
+    background-color: #FFFFFF;
+  }
+
+  .step-badge {
+    display: inline-block;
+    background-color: #000000;
+    color: #FFFFFF;
+    font-size: 22px;
+    font-weight: 800;
+    padding: 6px 18px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+  }
+
+  .nirbachon-box {
+    border: 3px solid #000000;
+    border-left: 8px solid #002B80;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+    border-radius: 6px;
+    font-size: 22px;
+    font-weight: 700;
+    color: #000000;
+    background-color: #FFFFFF;
+  }
+
+  .section-title {
+    display: inline-block;
+    background-color: #000000;
+    color: #FFFFFF;
+    font-size: 22px;
+    font-weight: 800;
+    padding: 4px 18px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+  }
+
+  .steps-list {
+    list-style: none;
+  }
+
+  .step-item {
+    font-size: 23px;
+    font-weight: 700;
+    color: #000000;
+    padding: 11px 14px;
+    margin-bottom: 10px;
+    border: 3px solid #D0D0D0;
+    border-radius: 8px;
+    opacity: 0.28;
+    transition: all 0.25s ease;
+  }
+
+  .step-item.visible {
+    opacity: 1;
+    border-color: #000000;
+  }
+
+  .step-item.active {
+    opacity: 1;
+    border: 4px solid #A60000;
+    background-color: #FFFDF2;
+  }
+
+  .final-result {
+    margin-top: 10px;
+    padding: 12px 14px;
+    border: 4px solid #005C1F;
+    border-radius: 8px;
+    font-size: 25px;
+    font-weight: 800;
+    color: #005C1F;
+    text-align: center;
+    display: none;
+  }
+
+  .final-result.show {
+    display: block;
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+    justify-content: center;
+  }
+
+  .btn {
+    font-family: inherit;
+    font-size: 21px;
+    font-weight: 800;
+    padding: 11px 20px;
+    border: 3px solid #000000;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  .btn:active {
+    transform: scale(0.97);
+  }
+
+  .btn-prev {
+    background-color: #FFFFFF;
+    color: #000000;
+  }
+
+  .btn-next {
+    background-color: #002B80;
+    color: #FFFFFF;
+    border-color: #002B80;
+  }
+
+  .btn-auto {
+    background-color: #005C1F;
+    color: #FFFFFF;
+    border-color: #005C1F;
+  }
+
+  .btn-reset {
+    background-color: #A60000;
+    color: #FFFFFF;
+    border-color: #A60000;
+  }
+
+  .btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  .highlight-line {
+    stroke-width: 8 !important;
+  }
+
+  @media (max-width: 1000px) {
+    .main-grid {
+      grid-template-columns: 1fr;
+    }
+    .header-box h1 {
+      font-size: 23px;
+    }
+    .step-item, .nirbachon-box {
+      font-size: 20px;
+    }
+    .btn {
+      font-size: 19px;
+      padding: 9px 14px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header-box">
+    <h1>“তিনটি বাহুর দৈর্ঘ্য যথাক্রমে 3 সে.মি., 3.5 সে.মি., 2.8 সে.মি.। ত্রিভুজটি অঙ্কন করো।”</h1>
+  </div>
+
+  <div class="main-grid">
+    <!-- বাম পাশ: জ্যামিতিক অঙ্কন ও কম্পাস অ্যানিমেশন -->
+    <div class="canvas-panel">
+      <div class="status-banner" id="statusBanner">প্রদত্ত তিনটি বাহু: a = 3 সে.মি., b = 3.5 সে.মি., c = 2.8 সে.মি.</div>
+
+      <svg id="geoSvg" viewBox="0 0 860 500">
+        <!-- প্রদত্ত বাহুসমূহ -->
+        <g id="givenSidesGroup">
+          <text x="55" y="95" font-size="25" font-weight="800" fill="#000000">প্রদত্ত বাহুসমূহ:</text>
+
+          <!-- বাহু a = 3 সে.মি. (210 px) -->
+          <text x="26" y="163" font-size="27" font-weight="800" fill="#002B80">a</text>
+          <text x="165" y="140" font-size="23" font-weight="800" fill="#000000" text-anchor="middle">3 সে.মি.</text>
+          <line id="lineGivenA" x1="60" y1="155" x2="270" y2="155" stroke="#002B80" stroke-width="5" stroke-linecap="round"/>
+          <line x1="60" y1="145" x2="60" y2="165" stroke="#000000" stroke-width="3.5"/>
+          <line x1="270" y1="145" x2="270" y2="165" stroke="#000000" stroke-width="3.5"/>
+
+          <!-- বাহু b = 3.5 সে.মি. (245 px) -->
+          <text x="26" y="253" font-size="27" font-weight="800" fill="#A60000">b</text>
+          <text x="182" y="230" font-size="23" font-weight="800" fill="#000000" text-anchor="middle">3.5 সে.মি.</text>
+          <line id="lineGivenB" x1="60" y1="245" x2="305" y2="245" stroke="#A60000" stroke-width="5" stroke-linecap="round"/>
+          <line x1="60" y1="235" x2="60" y2="255" stroke="#000000" stroke-width="3.5"/>
+          <line x1="305" y1="235" x2="305" y2="255" stroke="#000000" stroke-width="3.5"/>
+
+          <!-- বাহু c = 2.8 সে.মি. (196 px) -->
+          <text x="26" y="343" font-size="27" font-weight="800" fill="#005C1F">c</text>
+          <text x="158" y="320" font-size="23" font-weight="800" fill="#000000" text-anchor="middle">2.8 সে.মি.</text>
+          <line id="lineGivenC" x1="60" y1="335" x2="256" y2="335" stroke="#005C1F" stroke-width="5" stroke-linecap="round"/>
+          <line x1="60" y1="325" x2="60" y2="345" stroke="#000000" stroke-width="3.5"/>
+          <line x1="256" y1="325" x2="256" y2="345" stroke="#000000" stroke-width="3.5"/>
+        </g>
+
+        <!-- চূড়ান্ত ত্রিভুজের হালকা রঙ -->
+        <polygon id="triFill" points="586.45,231.46 430,420 640,420" fill="#EBF3FF" opacity="0"/>
+
+        <!-- রশ্মি BE -->
+        <line id="rayBE" x1="430" y1="420" x2="430" y2="420" stroke="#000000" stroke-width="4.5" stroke-linecap="round" opacity="0"/>
+        <polygon id="arrowE" points="785,420 765,410 765,430" fill="#000000" opacity="0"/>
+
+        <!-- কেটে নেওয়া অংশ BC (a এর সমান) -->
+        <line id="segBC" x1="430" y1="420" x2="640" y2="420" stroke="#002B80" stroke-width="5.5" stroke-linecap="round" opacity="0"/>
+        <path id="arcCutC" d="" fill="none" stroke="#4A0080" stroke-width="4" stroke-linecap="round"/>
+
+        <!-- বৃত্তচাপ ১ (B কেন্দ্র, ব্যাসার্ধ b) -->
+        <path id="arcFromB" d="" fill="none" stroke="#A60000" stroke-width="4" stroke-linecap="round"/>
+
+        <!-- বৃত্তচাপ ২ (C কেন্দ্র, ব্যাসার্ধ c) -->
+        <path id="arcFromC" d="" fill="none" stroke="#005C1F" stroke-width="4" stroke-linecap="round"/>
+
+        <!-- ত্রিভুজের বাহু AB ও AC -->
+        <line id="sideAB" x1="586.45" y1="231.46" x2="586.45" y2="231.46" stroke="#A60000" stroke-width="5.5" stroke-linecap="round" opacity="0"/>
+        <line id="sideAC" x1="586.45" y1="231.46" x2="586.45" y2="231.46" stroke="#005C1F" stroke-width="5.5" stroke-linecap="round" opacity="0"/>
+
+        <!-- শীর্ষবিন্দুসমূহ -->
+        <circle id="ptB" cx="430" cy="420" r="6" fill="#000000" opacity="0"/>
+        <circle id="ptC" cx="640" cy="420" r="6" fill="#000000" opacity="0"/>
+        <circle id="ptA" cx="586.45" cy="231.46" r="6.5" fill="#000000" opacity="0"/>
+
+        <!-- নামকরণ -->
+        <text id="lblB" x="398" y="430" font-size="28" font-weight="800" fill="#000000" opacity="0">B</text>
+        <text id="lblE" x="795" y="430" font-size="28" font-weight="800" fill="#000000" opacity="0">E</text>
+        <text id="lblC" x="646" y="458" font-size="28" font-weight="800" fill="#000000" opacity="0">C</text>
+        <text id="lblSideA" x="530" y="454" font-size="27" font-weight="800" fill="#002B80" opacity="0">a</text>
+
+        <text id="lblA" x="576" y="188" font-size="28" font-weight="800" fill="#000000" opacity="0">A</text>
+        <text id="lblSideB" x="476" y="320" font-size="27" font-weight="800" fill="#A60000" opacity="0">b</text>
+        <text id="lblSideC" x="628" y="320" font-size="27" font-weight="800" fill="#005C1F" opacity="0">c</text>
+
+        <!-- বাস্তবসম্মত কাঁটা কম্পাস (SVG Compass) -->
+        <g id="realCompass" opacity="0">
+          <!-- ব্যাসার্ধের মাপ নির্দেশক ড্যাশ রেখা -->
+          <line id="compRadiusLine" x1="0" y1="0" x2="0" y2="0" stroke="#4A0080" stroke-width="2.5" stroke-dasharray="6,5"/>
+          <!-- কম্পাসের হাতল (Top Handle) -->
+          <line id="compHandle" x1="0" y1="0" x2="0" y2="0" stroke="#000000" stroke-width="8" stroke-linecap="round"/>
+          <!-- কাঁটার বাহু (Needle Leg) -->
+          <line id="compNeedleLeg" x1="0" y1="0" x2="0" y2="0" stroke="#222222" stroke-width="7" stroke-linecap="round"/>
+          <!-- পেন্সিলের বাহু (Pencil Leg) -->
+          <line id="compPencilLeg" x1="0" y1="0" x2="0" y2="0" stroke="#002B80" stroke-width="7" stroke-linecap="round"/>
+          <!-- উপরের জয়েন্ট (Hinge) -->
+          <circle id="compHinge" cx="0" cy="0" r="10" fill="#FFFFFF" stroke="#000000" stroke-width="4"/>
+          <!-- কাঁটার প্রান্ত (Needle Tip) -->
+          <circle id="compNeedleTip" cx="0" cy="0" r="5" fill="#000000"/>
+          <!-- পেন্সিলের প্রান্ত (Pencil Tip) -->
+          <circle id="compPencilTip" cx="0" cy="0" r="6" fill="#A60000"/>
+        </g>
+      </svg>
+
+      <!-- কন্ট্রোল বাটন -->
+      <div class="controls">
+        <button class="btn btn-prev" id="prevBtn" onclick="prevStep()">পূর্ববর্তী ধাপ</button>
+        <button class="btn btn-next" id="nextBtn" onclick="nextStep()">পরবর্তী ধাপ</button>
+        <button class="btn btn-auto" id="autoBtn" onclick="toggleAutoPlay()">অটো প্লে</button>
+        <button class="btn btn-reset" onclick="resetAll()">পুনরায় শুরু</button>
+      </div>
+    </div>
+
+    <!-- ডান পাশ: বিশেষ নির্বচন ও অঙ্কনের ধাপসমূহ -->
+    <div class="info-panel">
+      <div class="step-badge" id="stepCounter">ধাপ: ০ / ৪</div>
+
+      <div class="nirbachon-box">
+        <strong>বিশেষ নির্বচন:</strong> মনে করি, একটি ত্রিভুজের তিনটি বাহু a = 3 সে.মি., b = 3.5 সে.মি. ও c = 2.8 সে.মি. দেওয়া আছে। ত্রিভুজটি আঁকতে হবে।
+      </div>
+
+      <div><span class="section-title">অঙ্কন:</span></div>
+
+      <ul class="steps-list">
+        <li class="step-item" id="stepText1">
+          (১) যেকোনো রশ্মি BE থেকে a এর সমান BC রেখাংশ কেটে নিই।
+        </li>
+        <li class="step-item" id="stepText2">
+          (২-ক) B কে কেন্দ্র করে b এর সমান ব্যাসার্ধ নিয়ে BC এর উপরের পাশে একটি বৃত্তচাপ আঁকি।
+        </li>
+        <li class="step-item" id="stepText3">
+          (২-খ) C কে কেন্দ্র করে c এর সমান ব্যাসার্ধ নিয়ে BC এর একই পাশে আরেকটি বৃত্তচাপ আঁকি। বৃত্তচাপদ্বয় পরস্পর A বিন্দুতে ছেদ করে।
+        </li>
+        <li class="step-item" id="stepText4">
+          (৩) A, B ও A, C যোগ করি।
+        </li>
+      </ul>
+
+      <div class="final-result" id="finalResult">
+        তাহলে ABC-ই উদ্দিষ্ট ত্রিভুজ।
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  var currentStep = 0;
+  var totalSteps = 4;
+  var animFrameId = null;
+  var timeoutIds = [];
+  var isAutoPlaying = false;
+
+  // জ্যামিতিক স্থানাঙ্ক
+  var B = { x: 430, y: 420 };
+  var C = { x: 640, y: 420 };
+  var E = { x: 775, y: 420 };
+  var A = { x: 586.45, y: 231.46 };
+
+  function degToRad(deg) {
+    return deg * Math.PI / 180;
+  }
+
+  function makeArcPath(cx, cy, r, startDeg, endDeg) {
+    var sRad = degToRad(startDeg);
+    var eRad = degToRad(endDeg);
+    var x1 = cx + r * Math.cos(sRad);
+    var y1 = cy + r * Math.sin(sRad);
+    var x2 = cx + r * Math.cos(eRad);
+    var y2 = cy + r * Math.sin(eRad);
+    var sweep = endDeg >= startDeg ? 1 : 0;
+    return 'M ' + x1.toFixed(2) + ' ' + y1.toFixed(2) + ' A ' + r + ' ' + r + ' 0 0 ' + sweep + ' ' + x2.toFixed(2) + ' ' + y2.toFixed(2);
+  }
+
+  // বাস্তবসম্মত কম্পাসের অবস্থান আপডেট করা
+  function drawCompass(nx, ny, px, py, flip) {
+    var dx = px - nx;
+    var dy = py - ny;
+    var dist = Math.sqrt(dx * dx + dy * dy);
+    if (dist < 1) dist = 1;
+
+    var legLen = Math.max(145, dist / 2 + 25);
+    var halfDist = dist / 2;
+    var h = Math.sqrt(Math.max(100, legLen * legLen - halfDist * halfDist));
+
+    var mx = (nx + px) / 2;
+    var my = (ny + py) / 2;
+    var ux = dx / dist;
+    var uy = dy / dist;
+
+    var vx = flip === 1 ? uy : -uy;
+    var vy = flip === 1 ? -ux : ux;
+
+    var hx = mx + vx * h;
+    var hy = my + vy * h;
+
+    var handleX = hx + vx * 24;
+    var handleY = hy + vy * 24;
+
+    document.getElementById('compRadiusLine').setAttribute('x1', nx);
+    document.getElementById('compRadiusLine').setAttribute('y1', ny);
+    document.getElementById('compRadiusLine').setAttribute('x2', px);
+    document.getElementById('compRadiusLine').setAttribute('y2', py);
+
+    document.getElementById('compNeedleLeg').setAttribute('x1', hx);
+    document.getElementById('compNeedleLeg').setAttribute('y1', hy);
+    document.getElementById('compNeedleLeg').setAttribute('x2', nx);
+    document.getElementById('compNeedleLeg').setAttribute('y2', ny);
+
+    document.getElementById('compPencilLeg').setAttribute('x1', hx);
+    document.getElementById('compPencilLeg').setAttribute('y1', hy);
+    document.getElementById('compPencilLeg').setAttribute('x2', px);
+    document.getElementById('compPencilLeg').setAttribute('y2', py);
+
+    document.getElementById('compHandle').setAttribute('x1', hx);
+    document.getElementById('compHandle').setAttribute('y1', hy);
+    document.getElementById('compHandle').setAttribute('x2', handleX);
+    document.getElementById('compHandle').setAttribute('y2', handleY);
+
+    document.getElementById('compHinge').setAttribute('cx', hx);
+    document.getElementById('compHinge').setAttribute('cy', hy);
+    document.getElementById('compNeedleTip').setAttribute('cx', nx);
+    document.getElementById('compNeedleTip').setAttribute('cy', ny);
+    document.getElementById('compPencilTip').setAttribute('cx', px);
+    document.getElementById('compPencilTip').setAttribute('cy', py);
+
+    document.getElementById('realCompass').setAttribute('opacity', '1');
+  }
+
+  function hideCompass() {
+    document.getElementById('realCompass').setAttribute('opacity', '0');
+  }
+
+  function addTimer(fn, delay) {
+    var id = setTimeout(fn, delay);
+    timeoutIds.push(id);
+    return id;
+  }
+
+  function stopAnimations() {
+    if (animFrameId) {
+      cancelAnimationFrame(animFrameId);
+      animFrameId = null;
+    }
+    for (var i = 0; i < timeoutIds.length; i++) {
+      clearTimeout(timeoutIds[i]);
+    }
+    timeoutIds = [];
+    hideCompass();
+    clearHighlights();
+  }
+
+  function clearHighlights() {
+    document.getElementById('lineGivenA').classList.remove('highlight-line');
+    document.getElementById('lineGivenB').classList.remove('highlight-line');
+    document.getElementById('lineGivenC').classList.remove('highlight-line');
+  }
+
+  function setStatus(text) {
+    document.getElementById('statusBanner').textContent = text;
+  }
+
+  function animateLine(el, x1, y1, x2, y2, duration, onComplete) {
+    el.setAttribute('x1', x1);
+    el.setAttribute('y1', y1);
+    el.setAttribute('x2', x1);
+    el.setAttribute('y2', y1);
+    el.setAttribute('opacity', '1');
+
+    var startTime = null;
+    function frame(ts) {
+      if (!startTime) startTime = ts;
+      var p = Math.min((ts - startTime) / duration, 1);
+      el.setAttribute('x2', x1 + (x2 - x1) * p);
+      el.setAttribute('y2', y1 + (y2 - y1) * p);
+      if (p < 1) {
+        animFrameId = requestAnimationFrame(frame);
+      } else {
+        animFrameId = null;
+        if (onComplete) onComplete();
+      }
+    }
+    animFrameId = requestAnimationFrame(frame);
+  }
+
+  // কম্পাসকে প্রদত্ত বাহু থেকে অঙ্কন বিন্দুতে গ্লাইড করানো
+  function animateCompassMove(n1x, n1y, p1x, p1y, n2x, n2y, p2x, p2y, flip, duration, onComplete) {
+    var startTime = null;
+    function frame(ts) {
+      if (!startTime) startTime = ts;
+      var t = Math.min((ts - startTime) / duration, 1);
+      // স্মুথ ইজিং
+      var ease = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      var nx = n1x + (n2x - n1x) * ease;
+      var ny = n1y + (n2y - n1y) * ease;
+      var px = p1x + (p2x - p1x) * ease;
+      var py = p1y + (p2y - p1y) * ease;
+      drawCompass(nx, ny, px, py, flip);
+      if (t < 1) {
+        animFrameId = requestAnimationFrame(frame);
+      } else {
+        animFrameId = null;
+        if (onComplete) onComplete();
+      }
+    }
+    animFrameId = requestAnimationFrame(frame);
+  }
+
+  // কম্পাস ঘুরিয়ে বৃত্তচাপ অঙ্কন
+  function animateCompassArc(pathEl, cx, cy, r, startDeg, endDeg, flip, duration, onComplete) {
+    var startTime = null;
+    function frame(ts) {
+      if (!startTime) startTime = ts;
+      var p = Math.min((ts - startTime) / duration, 1);
+      var curDeg = startDeg + (endDeg - startDeg) * p;
+      var curRad = degToRad(curDeg);
+      var px = cx + r * Math.cos(curRad);
+      var py = cy + r * Math.sin(curRad);
+
+      drawCompass(cx, cy, px, py, flip);
+      if (Math.abs(curDeg - startDeg) > 0.3) {
+        pathEl.setAttribute('d', makeArcPath(cx, cy, r, startDeg, curDeg));
+      }
+
+      if (p < 1) {
+        animFrameId = requestAnimationFrame(frame);
+      } else {
+        animFrameId = null;
+        if (onComplete) onComplete();
+      }
+    }
+    animFrameId = requestAnimationFrame(frame);
+  }
+
+  // নির্দিষ্ট ধাপ পর্যন্ত তাৎক্ষণিক অবস্থা সেট করা
+  function applyInstantState(stepNum) {
+    stopAnimations();
+
+    document.getElementById('triFill').setAttribute('opacity', '0');
+    document.getElementById('rayBE').setAttribute('opacity', '0');
+    document.getElementById('arrowE').setAttribute('opacity', '0');
+    document.getElementById('segBC').setAttribute('opacity', '0');
+    document.getElementById('arcCutC').setAttribute('d', '');
+    document.getElementById('arcFromB').setAttribute('d', '');
+    document.getElementById('arcFromC').setAttribute('d', '');
+    document.getElementById('sideAB').setAttribute('opacity', '0');
+    document.getElementById('sideAC').setAttribute('opacity', '0');
+
+    var ids = ['ptB','ptC','ptA','lblB','lblE','lblC','lblSideA','lblA','lblSideB','lblSideC'];
+    for (var i = 0; i < ids.length; i++) {
+      document.getElementById(ids[i]).setAttribute('opacity', '0');
+    }
+
+    if (stepNum >= 1) {
+      var ray = document.getElementById('rayBE');
+      ray.setAttribute('x1', B.x);
+      ray.setAttribute('y1', B.y);
+      ray.setAttribute('x2', E.x);
+      ray.setAttribute('y2', E.y);
+      ray.setAttribute('opacity', '1');
+      document.getElementById('arrowE').setAttribute('opacity', '1');
+      document.getElementById('ptB').setAttribute('opacity', '1');
+      document.getElementById('lblB').setAttribute('opacity', '1');
+      document.getElementById('lblE').setAttribute('opacity', '1');
+      document.getElementById('arcCutC').setAttribute('d', makeArcPath(B.x, B.y, 210, -11, 9));
+      document.getElementById('segBC').setAttribute('opacity', '1');
+      document.getElementById('ptC').setAttribute('opacity', '1');
+      document.getElementById('lblC').setAttribute('opacity', '1');
+      document.getElementById('lblSideA').setAttribute('opacity', '1');
+    }
+
+    if (stepNum >= 2) {
+      document.getElementById('arcFromB').setAttribute('d', makeArcPath(B.x, B.y, 245, -63, -38));
+    }
+
+    if (stepNum >= 3) {
+      document.getElementById('arcFromC').setAttribute('d', makeArcPath(C.x, C.y, 196, -120, -91));
+      document.getElementById('ptA').setAttribute('opacity', '1');
+      document.getElementById('lblA').setAttribute('opacity', '1');
+    }
+
+    if (stepNum >= 4) {
+      var ab = document.getElementById('sideAB');
+      ab.setAttribute('x1', A.x);
+      ab.setAttribute('y1', A.y);
+      ab.setAttribute('x2', B.x);
+      ab.setAttribute('y2', B.y);
+      ab.setAttribute('opacity', '1');
+
+      var ac = document.getElementById('sideAC');
+      ac.setAttribute('x1', A.x);
+      ac.setAttribute('y1', A.y);
+      ac.setAttribute('x2', C.x);
+      ac.setAttribute('y2', C.y);
+      ac.setAttribute('opacity', '1');
+
+      document.getElementById('lblSideB').setAttribute('opacity', '1');
+      document.getElementById('lblSideC').setAttribute('opacity', '1');
+      document.getElementById('triFill').setAttribute('opacity', '1');
+    }
+  }
+
+  function updateUI() {
+    var bn = ['০', '১', '২', '৩', '৪'];
+    document.getElementById('stepCounter').textContent = 'ধাপ: ' + bn[currentStep] + ' / ৪';
+
+    for (var i = 1; i <= totalSteps; i++) {
+      var el = document.getElementById('stepText' + i);
+      el.classList.remove('visible', 'active');
+      if (i < currentStep) el.classList.add('visible');
+      if (i === currentStep) el.classList.add('visible', 'active');
+    }
+
+    var finalBox = document.getElementById('finalResult');
+    if (currentStep === 4) {
+      finalBox.classList.add('show');
+    } else {
+      finalBox.classList.remove('show');
+    }
+
+    document.getElementById('prevBtn').disabled = (currentStep === 0);
+    document.getElementById('nextBtn').disabled = (currentStep === totalSteps);
+
+    if (currentStep === 0) {
+      setStatus('প্রদত্ত তিনটি বাহু: a = 3 সে.মি., b = 3.5 সে.মি., c = 2.8 সে.মি.');
+    }
+  }
+
+  function playStepAnimation(stepNum) {
+    applyInstantState(stepNum - 1);
+    updateUI();
+
+    if (stepNum === 1) {
+      setStatus('ধাপ ১: রশ্মি BE অঙ্কন ও কম্পাস দিয়ে a (3 সে.মি.) এর সমান BC কর্তন');
+      document.getElementById('ptB').setAttribute('opacity', '1');
+      document.getElementById('lblB').setAttribute('opacity', '1');
+
+      animateLine(document.getElementById('rayBE'), B.x, B.y, E.x, E.y, 600, function() {
+        document.getElementById('arrowE').setAttribute('opacity', '1');
+        document.getElementById('lblE').setAttribute('opacity', '1');
+        document.getElementById('lineGivenA').classList.add('highlight-line');
+
+        // কম্পাস বাহু a মাপছে
+        drawCompass(60, 155, 270, 155, 1);
+        addTimer(function() {
+          var startRad = degToRad(-11);
+          var sx = B.x + 210 * Math.cos(startRad);
+          var sy = B.y + 210 * Math.sin(startRad);
+          animateCompassMove(60, 155, 270, 155, B.x, B.y, sx, sy, 1, 750, function() {
+            animateCompassArc(document.getElementById('arcCutC'), B.x, B.y, 210, -11, 9, 1, 600, function() {
+              hideCompass();
+              clearHighlights();
+              document.getElementById('segBC').setAttribute('opacity', '1');
+              document.getElementById('ptC').setAttribute('opacity', '1');
+              document.getElementById('lblC').setAttribute('opacity', '1');
+              document.getElementById('lblSideA').setAttribute('opacity', '1');
+              scheduleNextAuto();
+            });
+          });
+        }, 450);
+      });
+    } else if (stepNum === 2) {
+      setStatus('ধাপ ২: কম্পাস দিয়ে b (3.5 সে.মি.) মেপে B বিন্দু থেকে বৃত্তচাপ অঙ্কন');
+      document.getElementById('lineGivenB').classList.add('highlight-line');
+
+      drawCompass(60, 245, 305, 245, 1);
+      addTimer(function() {
+        var startRad = degToRad(-63);
+        var sx = B.x + 245 * Math.cos(startRad);
+        var sy = B.y + 245 * Math.sin(startRad);
+        animateCompassMove(60, 245, 305, 245, B.x, B.y, sx, sy, 1, 800, function() {
+          animateCompassArc(document.getElementById('arcFromB'), B.x, B.y, 245, -63, -38, 1, 850, function() {
+            hideCompass();
+            clearHighlights();
+            scheduleNextAuto();
+          });
+        });
+      }, 450);
+    } else if (stepNum === 3) {
+      setStatus('ধাপ ৩: কম্পাস দিয়ে c (2.8 সে.মি.) মেপে C বিন্দু থেকে বৃত্তচাপ অঙ্কন ও ছেদবিন্দু A');
+      document.getElementById('lineGivenC').classList.add('highlight-line');
+
+      // c মাপার সময় কাঁটা ডানে (256, 335) এবং পেন্সিল বামে (60, 335) রাখা হলো যাতে C বিন্দুতে স্মুথলি যায়
+      drawCompass(256, 335, 60, 335, -1);
+      addTimer(function() {
+        var startRad = degToRad(-120);
+        var sx = C.x + 196 * Math.cos(startRad);
+        var sy = C.y + 196 * Math.sin(startRad);
+        animateCompassMove(256, 335, 60, 335, C.x, C.y, sx, sy, -1, 800, function() {
+          animateCompassArc(document.getElementById('arcFromC'), C.x, C.y, 196, -120, -91, -1, 850, function() {
+            hideCompass();
+            clearHighlights();
+            document.getElementById('ptA').setAttribute('opacity', '1');
+            document.getElementById('lblA').setAttribute('opacity', '1');
+            scheduleNextAuto();
+          });
+        });
+      }, 450);
+    } else if (stepNum === 4) {
+      setStatus('ধাপ ৪: A, B এবং A, C যোগ করে উদ্দিষ্ট ত্রিভুজ ABC সম্পূর্ণকরণ');
+      animateLine(document.getElementById('sideAB'), A.x, A.y, B.x, B.y, 650, function() {
+        document.getElementById('lblSideB').setAttribute('opacity', '1');
+        animateLine(document.getElementById('sideAC'), A.x, A.y, C.x, C.y, 650, function() {
+          document.getElementById('lblSideC').setAttribute('opacity', '1');
+          document.getElementById('triFill').setAttribute('opacity', '1');
+          setStatus('অঙ্কন সম্পন্ন: ABC-ই উদ্দিষ্ট ত্রিভুজ!');
+          stopAutoPlay();
+        });
+      });
+    }
+  }
+
+  function nextStep() {
+    if (currentStep < totalSteps) {
+      currentStep++;
+      playStepAnimation(currentStep);
+    }
+  }
+
+  function prevStep() {
+    stopAutoPlay();
+    if (currentStep > 0) {
+      currentStep--;
+      applyInstantState(currentStep);
+      updateUI();
+      if (currentStep > 0) {
+        setStatus('ধাপ ' + ['০','১','২','৩','৪'][currentStep] + ' প্রদর্শিত হচ্ছে');
+      }
+    }
+  }
+
+  function resetAll() {
+    stopAutoPlay();
+    currentStep = 0;
+    applyInstantState(0);
+    updateUI();
+  }
+
+  function scheduleNextAuto() {
+    if (isAutoPlaying && currentStep < totalSteps) {
+      addTimer(function() {
+        if (isAutoPlaying) {
+          nextStep();
+        }
+      }, 1000);
+    }
+  }
+
+  function stopAutoPlay() {
+    isAutoPlaying = false;
+    document.getElementById('autoBtn').textContent = 'অটো প্লে';
+  }
+
+  function toggleAutoPlay() {
+    if (isAutoPlaying) {
+      stopAutoPlay();
+    } else {
+      if (currentStep === totalSteps) {
+        currentStep = 0;
+        applyInstantState(0);
+        updateUI();
+      }
+      isAutoPlaying = true;
+      document.getElementById('autoBtn').textContent = 'থামুন';
+      nextStep();
+    }
+  }
+
+  window.onload = function() {
+    applyInstantState(0);
+    updateUI();
+  };
+</script>
+
+</body>
+</html>
