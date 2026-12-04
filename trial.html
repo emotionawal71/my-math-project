@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>বৃত্তের উপপাদ্য অ্যানিমেশন - NCTB গণিত</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #FFFFFF;
+      color: #000000;
+      font-family: 'Noto Sans Bengali', 'SolaimanLipi', 'Kalpurush', 'Hind Siliguri', Arial, sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 16px 24px;
+    }
+
+    /* হেডার অংশ */
+    header {
+      text-align: center;
+      border-bottom: 4px solid #003399;
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: #003399;
+      color: #FFFFFF;
+      font-size: 18px;
+      font-weight: 700;
+      padding: 4px 16px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: clamp(24px, 3vw, 36px);
+      font-weight: 800;
+      color: #000000;
+    }
+
+    /* মূল কন্টেইনার */
+    .main-container {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 24px;
+      flex: 1;
+      align-items: stretch;
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* বাম পাশের চিত্র বক্স */
+    .diagram-panel {
+      background-color: #FFFFFF;
+      border: 3px solid #000000;
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    svg {
+      width: 100%;
+      max-width: 520px;
+      height: auto;
+      display: block;
+    }
+
+    .diagram-caption {
+      margin-top: 8px;
+      font-size: 20px;
+      font-weight: 700;
+      color: #003399;
+      text-align: center;
+      min-height: 30px;
+    }
+
+    /* ডান পাশের বিবরণ ও প্রমাণ বক্স */
+    .content-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 3px solid #000000;
+      border-radius: 12px;
+      padding: 20px 24px;
+      background-color: #FFFFFF;
+    }
+
+    .step-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #CCCCCC;
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+    }
+
+    .step-title {
+      font-size: clamp(22px, 2.4vw, 30px);
+      font-weight: 800;
+      color: #B30000;
+    }
+
+    .step-counter {
+      font-size: 20px;
+      font-weight: 800;
+      background-color: #F0F4FF;
+      color: #003399;
+      border: 2px solid #003399;
+      padding: 4px 14px;
+      border-radius: 20px;
+    }
+
+    .steps-list {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+    }
+
+    .step-card {
+      padding: 14px 18px;
+      border-radius: 10px;
+      border-left: 6px solid #CCCCCC;
+      background-color: #F9F9F9;
+      opacity: 0.25;
+      transition: all 0.35s ease;
+      display: none;
+    }
+
+    .step-card.visible {
+      display: block;
+      opacity: 0.72;
+      border-left-color: #003399;
+    }
+
+    .step-card.active {
+      display: block;
+      opacity: 1;
+      background-color: #F2F6FF;
+      border: 2px solid #003399;
+      border-left: 8px solid #B30000;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .step-card h3 {
+      font-size: clamp(20px, 2vw, 25px);
+      font-weight: 800;
+      color: #003399;
+      margin-bottom: 6px;
+    }
+
+    .step-card.active h3 {
+      color: #B30000;
+    }
+
+    .step-card p {
+      font-size: clamp(19px, 1.9vw, 24px);
+      font-weight: 700;
+      color: #000000;
+      line-height: 1.55;
+    }
+
+    .highlight-box {
+      display: inline-block;
+      background-color: #FFF3CD;
+      border: 2px solid #B30000;
+      color: #000000;
+      padding: 2px 10px;
+      border-radius: 6px;
+      font-weight: 800;
+    }
+
+    /* কন্ট্রোল বাটন */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 2px solid #CCCCCC;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 20px;
+      font-weight: 800;
+      padding: 12px 22px;
+      border-radius: 8px;
+      border: 3px solid #000000;
+      cursor: pointer;
+      transition: transform 0.1s ease, background-color 0.2s ease;
+      flex: 1;
+      min-width: 140px;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    button:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .btn-prev {
+      background-color: #FFFFFF;
+      color: #000000;
+    }
+
+    .btn-prev:hover:not(:disabled) {
+      background-color: #EAEAEA;
+    }
+
+    .btn-next {
+      background-color: #003399;
+      color: #FFFFFF;
+      border-color: #003399;
+    }
+
+    .btn-next:hover:not(:disabled) {
+      background-color: #002266;
+    }
+
+    .btn-reset {
+      background-color: #B30000;
+      color: #FFFFFF;
+      border-color: #B30000;
+      flex: 0.6;
+    }
+
+    .btn-reset:hover {
+      background-color: #800000;
+    }
+
+    /* SVG অ্যানিমেশন ক্লাসসমূহ */
+    .svg-label {
+      font-size: 26px;
+      font-weight: 800;
+      fill: #000000;
+      paint-order: stroke;
+      stroke: #FFFFFF;
+      stroke-width: 8px;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: opacity 0.4s ease;
+    }
+
+    .svg-sub-label {
+      font-size: 22px;
+      font-weight: 800;
+      paint-order: stroke;
+      stroke: #FFFFFF;
+      stroke-width: 7px;
+      transition: opacity 0.4s ease;
+    }
+
+    .draw-line {
+      transition: stroke-dashoffset 0.9s ease-in-out, opacity 0.4s ease;
+    }
+
+    .fade-elem {
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    @keyframes pulseHighlight {
+      0%, 100% { stroke-width: 6; }
+      50% { stroke-width: 9; }
+    }
+
+    .pulse-line {
+      animation: pulseHighlight 1.4s infinite ease-in-out;
+    }
+
+    /* মোবাইল ও ট্যাবলেট রেসপনসিভ */
+    @media (max-width: 960px) {
+      .main-container {
+        grid-template-columns: 1fr;
+      }
+      body {
+        padding: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="badge">NCTB মাধ্যমিক জ্যামিতি — উপপাদ্য</div>
+    <h1>বৃত্তের কেন্দ্র থেকে কোনো জ্যা-এর উপর অঙ্কিত লম্ব ঐ জ্যা-কে সমদ্বিখণ্ডিত করে।</h1>
+  </header>
+
+  <main class="main-container">
+    <!-- জ্যামিতিক চিত্র (SVG) -->
+    <section class="diagram-panel" aria-label="জ্যামিতিক চিত্র">
+      <svg viewBox="0 0 500 420" xmlns="http://www.w3.org/2000/svg">
+        <!-- ত্রিভুজ দুইটির ক্ষেত্রফল হাইলাইট -->
+        <polygon id="tri-oam-fill" points="250,205 110,310 250,310" fill="rgba(0, 51, 153, 0.14)" opacity="0" class="fade-elem" />
+        <polygon id="tri-obm-fill" points="250,205 390,310 250,310" fill="rgba(179, 0, 0, 0.14)" opacity="0" class="fade-elem" />
+
+        <!-- মূল বৃত্ত: কেন্দ্র O(250, 205), ব্যাসার্ধ r = 175 -->
+        <circle id="main-circle" cx="250" cy="205" r="175" fill="none" stroke="#003399" stroke-width="4.5" />
+
+        <!-- জ্যা AB: A(110, 310), B(390, 310), মধ্যবিন্দু M(250, 310) -->
+        <line id="chord-ab" x1="110" y1="310" x2="390" y2="310" stroke="#000000" stroke-width="5" stroke-linecap="round" />
+
+        <!-- সমদ্বিখণ্ডিত অংশ AM এবং BM আলাদা করে হাইলাইট করার জন্য -->
+        <line id="seg-am" x1="110" y1="310" x2="250" y2="310" stroke="#006600" stroke-width="6.5" stroke-linecap="round" opacity="0" class="fade-elem" />
+        <line id="seg-bm" x1="250" y1="310" x2="390" y2="310" stroke="#006600" stroke-width="6.5" stroke-linecap="round" opacity="0" class="fade-elem" />
+
+        <!-- অঙ্কন: ব্যাসার্ধ OA এবং OB -->
+        <line id="line-oa" x1="250" y1="205" x2="110" y2="310" stroke="#006600" stroke-width="4" stroke-dasharray="175" stroke-dashoffset="175" stroke-linecap="round" class="draw-line" />
+        <line id="line-ob" x1="250" y1="205" x2="390" y2="310" stroke="#006600" stroke-width="4" stroke-dasharray="175" stroke-dashoffset="175" stroke-linecap="round" class="draw-line" />
+
+        <!-- লম্ব OM: O(250, 205) থেকে M(250, 310) -->
+        <line id="line-om" x1="250" y1="205" x2="250" y2="310" stroke="#B30000" stroke-width="4.5" stroke-dasharray="105" stroke-dashoffset="105" stroke-linecap="round" class="draw-line" />
+
+        <!-- সমকোণের চিহ্ন M বিন্দুতে -->
+        <g id="right-angle-marks" opacity="0" class="fade-elem">
+          <!-- বাম সমকোণ (∠OMA) -->
+          <polyline points="250,286 226,286 226,310" fill="none" stroke="#B30000" stroke-width="3.5" />
+          <!-- ডান সমকোণ (∠OMB) -->
+          <polyline points="250,286 274,286 274,310" fill="none" stroke="#B30000" stroke-width="3.5" />
+          <text x="200" y="294" class="svg-sub-label" fill="#B30000">৯০°</text>
+          <text x="278" y="294" class="svg-sub-label" fill="#B30000">৯০°</text>
+        </g>
+
+        <!-- ব্যাসার্ধ OA = OB সমান চিহ্ন (একক টিক) -->
+        <g id="radii-ticks" opacity="0" class="fade-elem">
+          <!-- OA এর মধ্যবিন্দু (180, 257.5) -->
+          <line x1="173" y1="248" x2="187" y2="267" stroke="#006600" stroke-width="4" stroke-linecap="round" />
+          <!-- OB এর মধ্যবিন্দু (320, 257.5) -->
+          <line x1="327" y1="248" x2="313" y2="267" stroke="#006600" stroke-width="4" stroke-linecap="round" />
+        </g>
+
+        <!-- সাধারণ বাহু OM চিহ্ন -->
+        <g id="common-side-mark" opacity="0" class="fade-elem">
+          <circle cx="250" cy="257" r="6" fill="#B30000" stroke="#FFFFFF" stroke-width="2" />
+        </g>
+
+        <!-- সর্বসমতা চিহ্ন (প্রমাণ ধাপ ৩) -->
+        <g id="congruent-badge" opacity="0" class="fade-elem">
+          <rect x="135" y="102" width="230" height="44" rx="10" fill="#FFF3CD" stroke="#B30000" stroke-width="3" />
+          <text x="250" y="132" text-anchor="middle" font-size="25" font-weight="800" fill="#000000">△OAM ≅ △OBM</text>
+        </g>
+
+        <!-- সমান অংশ AM = BM দ্বিগুণ টিক চিহ্ন -->
+        <g id="equal-chord-ticks" opacity="0" class="fade-elem">
+          <!-- AM এর উপর দ্বিগুণ টিক -->
+          <line x1="175" y1="298" x2="175" y2="322" stroke="#006600" stroke-width="4" stroke-linecap="round" />
+          <line x1="185" y1="298" x2="185" y2="322" stroke="#006600" stroke-width="4" stroke-linecap="round" />
+          <!-- BM এর উপর দ্বিগুণ টিক -->
+          <line x1="315" y1="298" x2="315" y2="322" stroke="#006600" stroke-width="4" stroke-linecap="round" />
+          <line x1="325" y1="298" x2="325" y2="322" stroke="#006600" stroke-width="4" stroke-linecap="round" />
+          <!-- ফলাফল ব্যানার -->
+          <rect x="155" y="358" width="190" height="44" rx="10" fill="#E6FFE6" stroke="#006600" stroke-width="3.5" />
+          <text x="250" y="388" text-anchor="middle" font-size="26" font-weight="800" fill="#006600">AM = BM</text>
+        </g>
+
+        <!-- বিন্দুসমূহ -->
+        <circle cx="250" cy="205" r="6.5" fill="#B30000" stroke="#FFFFFF" stroke-width="2" />
+        <circle cx="110" cy="310" r="6" fill="#000000" stroke="#FFFFFF" stroke-width="2" />
+        <circle cx="390" cy="310" r="6" fill="#000000" stroke="#FFFFFF" stroke-width="2" />
+        <circle id="point-m" cx="250" cy="310" r="6.5" fill="#B30000" stroke="#FFFFFF" stroke-width="2" opacity="0" class="fade-elem" />
+
+        <!-- বিন্দুগুলোর নাম -->
+        <text x="250" y="185" text-anchor="middle" class="svg-label" fill="#B30000">O</text>
+        <text x="86" y="332" text-anchor="middle" class="svg-label">A</text>
+        <text x="414" y="332" text-anchor="middle" class="svg-label">B</text>
+        <text id="label-m" x="250" y="346" text-anchor="middle" class="svg-label" fill="#B30000" opacity="0">M</text>
+      </svg>
+
+      <div id="diagram-caption" class="diagram-caption">O কেন্দ্রবিশিষ্ট বৃত্ত এবং AB একটি জ্যা</div>
+    </section>
+
+    <!-- বিবরণ ও প্রমাণের ধাপসমূহ -->
+    <section class="content-panel" aria-label="উপপাদ্যের প্রমাণ">
+      <div>
+        <div class="step-header">
+          <div id="current-step-heading" class="step-title">১. সাধারণ নির্বচন</div>
+          <div id="step-counter" class="step-counter">ধাপ ১ / ৭</div>
+        </div>
+
+        <div class="steps-list" id="steps-list">
+          <!-- ধাপ ০ -->
+          <div class="step-card active" data-step="0">
+            <h3>সাধারণ নির্বচন:</h3>
+            <p>বৃত্তের কেন্দ্র থেকে ব্যাস ভিন্ন কোনো জ্যা-এর উপর অঙ্কিত লম্ব ঐ জ্যা-কে সমদ্বিখণ্ডিত করে।</p>
+          </div>
+
+          <!-- ধাপ ১ -->
+          <div class="step-card" data-step="1">
+            <h3>বিশেষ নির্বচন:</h3>
+            <p>মনে করি, O কেন্দ্রবিশিষ্ট বৃত্তে AB একটি জ্যা (যা ব্যাস নয়) এবং কেন্দ্র O থেকে AB জ্যা-এর উপর OM লম্ব (OM ⊥ AB)।<br>
+            <span class="highlight-box">প্রমাণ করতে হবে যে: AM = BM</span></p>
+          </div>
+
+          <!-- ধাপ ২ -->
+          <div class="step-card" data-step="2">
+            <h3>অঙ্কন:</h3>
+            <p>O, A এবং O, B যোগ করি। ফলে △OAM ও △OBM গঠিত হলো।</p>
+          </div>
+
+          <!-- ধাপ ৩ -->
+          <div class="step-card" data-step="3">
+            <h3>প্রমাণ — ধাপ ১ (সমকোণী ত্রিভুজ):</h3>
+            <p>যেহেতু OM ⊥ AB, তাই ∠OMA = ∠OMB = ১ সমকোণ (৯০°)।<br>
+            সুতরাং, △OAM এবং △OBM উভয়েই সমকোণী ত্রিভুজ।</p>
+          </div>
+
+          <!-- ধাপ ৪ -->
+          <div class="step-card" data-step="4">
+            <h3>প্রমাণ — ধাপ ২ (অতিভুজ ও বাহু তুলনা):</h3>
+            <p>সমকোণী △OAM ও △OBM-এর মধ্যে:<br>
+            • অতিভুজ OA = অতিভুজ OB [একই বৃত্তের ব্যাসার্ধ বলে]<br>
+            • OM = OM [সাধারণ বাহু]</p>
+          </div>
+
+          <!-- ধাপ ৫ -->
+          <div class="step-card" data-step="5">
+            <h3>প্রমাণ — ধাপ ৩ (সর্বসমতা):</h3>
+            <p>সুতরাং, <span class="highlight-box">△OAM ≅ △OBM</span> [সমকোণী ত্রিভুজের অতিভুজ-বাহু (RHS) সর্বসমতা উপপাদ্য অনুসারে]।</p>
+          </div>
+
+          <!-- ধাপ ৬ -->
+          <div class="step-card" data-step="6">
+            <h3>প্রমাণ — ধাপ ৪ (উপসংহার):</h3>
+            <p>যেহেতু ত্রিভুজ দুইটি সর্বসম, তাই এদের অনুরূপ বাহুগুলো সমান।<br>
+            অতএব, <span class="highlight-box">AM = BM</span> (প্রমাণিত)।</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- কন্ট্রোল বাটন -->
+      <div class="controls">
+        <button id="btn-prev" class="btn-prev" onclick="prevStep()" disabled>◀ পূর্ববর্তী ধাপ</button>
+        <button id="btn-next" class="btn-next" onclick="nextStep()">পরবর্তী ধাপ ▶</button>
+        <button id="btn-reset" class="btn-reset" onclick="resetSteps()">↺ পুনরায় শুরু</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let currentStep = 0;
+    const totalSteps = 7;
+
+    const stepHeadings = [
+      "১. সাধারণ নির্বচন",
+      "২. বিশেষ নির্বচন",
+      "৩. অঙ্কন",
+      "৪. প্রমাণ (ধাপ ১)",
+      "৫. প্রমাণ (ধাপ ২)",
+      "৬. প্রমাণ (ধাপ ৩)",
+      "৭. প্রমাণ সম্পূর্ণ (সিদ্ধান্ত)"
+    ];
+
+    const diagramCaptions = [
+      "O কেন্দ্রবিশিষ্ট বৃত্ত এবং AB একটি জ্যা",
+      "O থেকে AB-এর উপর OM ⊥ AB আঁকা হলো",
+      "ব্যাসার্ধ OA এবং OB যোগ করা হলো",
+      "∠OMA = ∠OMB = ৯০° (উভয়েই সমকোণী ত্রিভুজ)",
+      "OA = OB (ব্যাসার্ধ) এবং OM সাধারণ বাহু",
+      "অতিভুজ-বাহু (RHS) নিয়মে △OAM ≅ △OBM",
+      "সুতরাং AM = BM (জ্যা-টি সমদ্বিখণ্ডিত হয়েছে)"
+    ];
+
+    const bengaliDigits = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+    function toBengaliNumber(num) {
+      return num.toString().split("").map(d => bengaliDigits[parseInt(d)]).join("");
+    }
+
+    function updateUI() {
+      // হেডিং ও কাউন্টার আপডেট
+      document.getElementById("current-step-heading").textContent = stepHeadings[currentStep];
+      document.getElementById("step-counter").textContent = `ধাপ ${toBengaliNumber(currentStep + 1)} / ${toBengaliNumber(totalSteps)}`;
+      document.getElementById("diagram-caption").textContent = diagramCaptions[currentStep];
+
+      // বাটন স্টেট আপডেট
+      document.getElementById("btn-prev").disabled = (currentStep === 0);
+      const nextBtn = document.getElementById("btn-next");
+      if (currentStep === totalSteps - 1) {
+        nextBtn.disabled = true;
+        nextBtn.textContent = "সমাপ্ত ✓";
+      } else {
+        nextBtn.disabled = false;
+        nextBtn.textContent = "পরবর্তী ধাপ ▶";
+      }
+
+      // ধাপের কার্ডগুলো দেখানো ও হাইলাইট করা
+      const cards = document.querySelectorAll(".step-card");
+      cards.forEach((card, index) => {
+        card.classList.remove("active", "visible");
+        if (index < currentStep) {
+          card.classList.add("visible");
+        } else if (index === currentStep) {
+          card.classList.add("active");
+          card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      });
+
+      // SVG অ্যানিমেশন আপডেট
+      updateSVGAnimation(currentStep);
+    }
+
+    function updateSVGAnimation(step) {
+      const lineOM = document.getElementById("line-om");
+      const pointM = document.getElementById("point-m");
+      const labelM = document.getElementById("label-m");
+      const lineOA = document.getElementById("line-oa");
+      const lineOB = document.getElementById("line-ob");
+      const rightAngles = document.getElementById("right-angle-marks");
+      const triOamFill = document.getElementById("tri-oam-fill");
+      const triObmFill = document.getElementById("tri-obm-fill");
+      const radiiTicks = document.getElementById("radii-ticks");
+      const commonSideMark = document.getElementById("common-side-mark");
+      const congruentBadge = document.getElementById("congruent-badge");
+      const equalChordTicks = document.getElementById("equal-chord-ticks");
+      const segAM = document.getElementById("seg-am");
+      const segBM = document.getElementById("seg-bm");
+
+      // রিসেট পালস ক্লাস
+      lineOA.classList.remove("pulse-line");
+      lineOB.classList.remove("pulse-line");
+      lineOM.classList.remove("pulse-line");
+      segAM.classList.remove("pulse-line");
+      segBM.classList.remove("pulse-line");
+
+      // ধাপ ১+: OM লম্ব ও M বিন্দু দেখাও
+      if (step >= 1) {
+        lineOM.style.strokeDashoffset = "0";
+        pointM.style.opacity = "1";
+        labelM.style.opacity = "1";
+      } else {
+        lineOM.style.strokeDashoffset = "105";
+        pointM.style.opacity = "0";
+        labelM.style.opacity = "0";
+      }
+
+      // ধাপ ২+: OA ও OB ব্যাসার্ধ আঁকো
+      if (step >= 2) {
+        lineOA.style.strokeDashoffset = "0";
+        lineOB.style.strokeDashoffset = "0";
+      } else {
+        lineOA.style.strokeDashoffset = "175";
+        lineOB.style.strokeDashoffset = "175";
+      }
+
+      // ধাপ ৩+: সমকোণের চিহ্ন ও ত্রিভুজ হালকা ফিল
+      if (step >= 3) {
+        rightAngles.style.opacity = "1";
+        triOamFill.style.opacity = "1";
+        triObmFill.style.opacity = "1";
+      } else {
+        rightAngles.style.opacity = "0";
+        triOamFill.style.opacity = "0";
+        triObmFill.style.opacity = "0";
+      }
+
+      // ধাপ ৪: অতিভুজ ও সাধারণ বাহু হাইলাইট
+      if (step >= 4) {
+        radiiTicks.style.opacity = "1";
+        commonSideMark.style.opacity = "1";
+      } else {
+        radiiTicks.style.opacity = "0";
+        commonSideMark.style.opacity = "0";
+      }
+      if (step === 4) {
+        lineOA.classList.add("pulse-line");
+        lineOB.classList.add("pulse-line");
+        lineOM.classList.add("pulse-line");
+      }
+
+      // ধাপ ৫: সর্বসমতা ব্যাজ
+      if (step === 5) {
+        congruentBadge.style.opacity = "1";
+        triOamFill.setAttribute("fill", "rgba(0, 51, 153, 0.25)");
+        triObmFill.setAttribute("fill", "rgba(179, 0, 0, 0.25)");
+      } else {
+        congruentBadge.style.opacity = "0";
+        triOamFill.setAttribute("fill", "rgba(0, 51, 153, 0.14)");
+        triObmFill.setAttribute("fill", "rgba(179, 0, 0, 0.14)");
+      }
+
+      // ধাপ ৬: AM = BM হাইলাইট ও ফলাফল
+      if (step >= 6) {
+        equalChordTicks.style.opacity = "1";
+        segAM.style.opacity = "1";
+        segBM.style.opacity = "1";
+        segAM.classList.add("pulse-line");
+        segBM.classList.add("pulse-line");
+      } else {
+        equalChordTicks.style.opacity = "0";
+        segAM.style.opacity = "0";
+        segBM.style.opacity = "0";
+      }
+    }
+
+    function nextStep() {
+      if (currentStep < totalSteps - 1) {
+        currentStep++;
+        updateUI();
+      }
+    }
+
+    function prevStep() {
+      if (currentStep > 0) {
+        currentStep--;
+        updateUI();
+      }
+    }
+
+    function resetSteps() {
+      currentStep = 0;
+      updateUI();
+    }
+
+    // কিবোর্ড শর্টকাট (প্রজেক্টরে ক্লাস নেওয়ার সুবিধার্থে)
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight" || e.key === " ") {
+        e.preventDefault();
+        nextStep();
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        prevStep();
+      } else if (e.key === "r" || e.key === "R") {
+        resetSteps();
+      }
+    });
+
+    // প্রাথমিক অবস্থা লোড
+    updateUI();
+  </script>
+</body>
+</html>
